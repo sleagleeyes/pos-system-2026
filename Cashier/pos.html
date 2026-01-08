@@ -361,4 +361,53 @@
 </div>
 </main>
 
+<script>
+    // 1. Category Filter Logic (බොත්තම් එබුවම පාට මාරු වීම)
+    const categoryButtons = document.querySelectorAll('.flex.gap-2.overflow-x-auto button');
+    
+    categoryButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // දැනට Active වෙලා තියෙන එක අයින් කරන්න
+            categoryButtons.forEach(b => {
+                b.classList.remove('bg-primary', 'text-black', 'font-bold');
+                b.classList.add('bg-white', 'text-gray-700', 'font-medium');
+            });
+
+            // click කරපු එක Active කරන්න
+            btn.classList.remove('bg-white', 'text-gray-700', 'font-medium');
+            btn.classList.add('bg-primary', 'text-black', 'font-bold');
+        });
+    });
+
+    // 2. Cart Quantity Adjustment (ප්ලස් / මයිනස් වැඩ කිරීම)
+    // සටහන: මේක දැනට UI එකට විතරයි. පස්සේ අපි Cart Data Array එකකින් හදමු.
+    document.addEventListener('click', function(e) {
+        // Plus Button
+        if (e.target.innerText === 'add' || e.target.parentElement.innerText === 'add') {
+            const qtySpan = e.target.closest('div').querySelector('.font-mono');
+            let qty = parseInt(qtySpan.innerText);
+            qty++;
+            qtySpan.innerText = qty;
+        }
+        
+        // Minus Button
+        if (e.target.innerText === 'remove' || e.target.parentElement.innerText === 'remove') {
+            const qtySpan = e.target.closest('div').querySelector('.font-mono');
+            let qty = parseInt(qtySpan.innerText);
+            if (qty > 1) {
+                qty--;
+                qtySpan.innerText = qty;
+            }
+        }
+    });
+
+    // 3. F1 Shortcut for Search
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'F1') {
+            e.preventDefault();
+            document.querySelector('input[placeholder*="Search products"]').focus();
+        }
+    });
+</script>
+
 </body></html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Transaction History - Retail POS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                        "slate-800": "#1e293b",
+                        "slate-900": "#0f172a",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for table */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col font-display text-slate-900">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-white border-b border-[#f0f4f2] h-16 px-6 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-4 text-[#111813]">
+<div class="size-8 bg-primary/20 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">point_of_sale</span>
+</div>
+<h2 class="text-[#111813] text-xl font-bold leading-tight tracking-[-0.015em]">Retail POS</h2>
+</div>
+<div class="flex items-center gap-6">
+<!-- Sync Status -->
+<div class="hidden md:flex items-center gap-2 px-3 py-1.5 bg-[#f0f4f2] rounded-full">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-600"></span>
+</span>
+<span class="text-xs font-bold text-green-800 uppercase tracking-wider">Sync: Online</span>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center justify-center w-10 h-10 rounded-lg bg-[#f0f4f2] hover:bg-gray-200 text-[#111813] transition-colors">
+<span class="material-symbols-outlined text-[20px]">wifi</span>
+</button>
+<button class="flex items-center justify-center w-10 h-10 rounded-lg bg-[#f0f4f2] hover:bg-gray-200 text-[#111813] transition-colors relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 bg-red-500 rounded-full border border-white"></span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 border-2 border-[#f0f4f2]" data-alt="Profile picture of the cashier" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAOagoTTKZ4mu5jleynj1IsylCBw5VLej-i2jPZylf7L2Rm7QcwunyHuaNkNVaxNvBEec6QRUBoUI99DlCekh0xj7iqNJcnEb4xy56bs2xqeuNd6Gtp4oysLJhdK2zs7orxZ5EYIxN-_i4gvkhqLu4aczCunEw6PVWla7YfaxLP8x2buIrSHNJJlXytvFhyDKRx-D3vFHQJ5qntTLB8t2x3Mi-ab5yWAwvujv8-9fpFIISfgpdNC8MFdtzHS0qROcZyL_d7hitTuIs");'></div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col p-6 max-w-[1600px] w-full mx-auto gap-6 overflow-hidden">
+<!-- Page Heading & Actions -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex flex-col gap-1">
+<h1 class="text-[#111813] text-3xl font-black leading-tight tracking-[-0.033em]">Transaction History</h1>
+<p class="text-[#61896f] text-sm font-medium">Cashier: Jane Doe • Counter: 04 • Shift ID: #SH-9921</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center gap-2 h-10 px-5 rounded-lg border border-[#dbe6df] bg-white text-[#111813] text-sm font-bold hover:bg-gray-50 transition-colors">
+<span class="material-symbols-outlined text-[20px]">print</span>
+<span class="hidden sm:inline">End of Day Report</span>
+</button>
+<button class="flex items-center justify-center gap-2 h-10 px-5 rounded-lg bg-primary text-[#102216] text-sm font-bold shadow-sm shadow-primary/30 hover:bg-[#10d850] transition-colors">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                    New Sale
+                </button>
+</div>
+</div>
+<!-- Filters & Search Toolbar -->
+<div class="bg-white p-4 rounded-xl shadow-sm border border-[#f0f4f2] flex flex-col lg:flex-row gap-4 items-center">
+<!-- Search Bar -->
+<div class="flex-1 w-full lg:w-auto">
+<label class="relative flex w-full items-center">
+<div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-[#61896f]">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input block w-full rounded-lg border-none bg-[#f0f4f2] py-3 pl-12 pr-4 text-[#111813] placeholder-[#61896f] focus:ring-2 focus:ring-primary/50 text-base" placeholder="Search Bill No. or Mobile Number..." type="text"/>
+</label>
+</div>
+<!-- Filter Controls -->
+<div class="flex w-full lg:w-auto gap-3 overflow-x-auto pb-1 lg:pb-0">
+<label class="min-w-[180px]">
+<select class="form-select block w-full rounded-lg border-none bg-[#f0f4f2] py-3 px-4 pr-10 text-[#111813] focus:ring-2 focus:ring-primary/50 text-base cursor-pointer">
+<option>Last 48 Hours</option>
+<option>Today</option>
+<option>This Week</option>
+<option>This Month</option>
+<option>Custom Range</option>
+</select>
+</label>
+<label class="min-w-[160px]">
+<select class="form-select block w-full rounded-lg border-none bg-[#f0f4f2] py-3 px-4 pr-10 text-[#111813] focus:ring-2 focus:ring-primary/50 text-base cursor-pointer">
+<option>All Counters</option>
+<option>Counter 01</option>
+<option>Counter 02</option>
+<option>Counter 03</option>
+<option selected="">Counter 04 (You)</option>
+</select>
+</label>
+<label class="min-w-[160px]">
+<select class="form-select block w-full rounded-lg border-none bg-[#f0f4f2] py-3 px-4 pr-10 text-[#111813] focus:ring-2 focus:ring-primary/50 text-base cursor-pointer">
+<option>All Statuses</option>
+<option>Completed</option>
+<option>Refunded</option>
+<option>Pending Sync</option>
+</select>
+</label>
+</div>
+</div>
+<!-- Data Table Container -->
+<div class="flex-1 bg-white rounded-xl shadow-sm border border-[#f0f4f2] flex flex-col overflow-hidden relative">
+<div class="overflow-x-auto custom-scrollbar flex-1">
+<table class="w-full text-left border-collapse">
+<thead class="bg-[#f8faf9] sticky top-0 z-10">
+<tr>
+<th class="py-4 px-6 text-xs font-bold uppercase tracking-wider text-[#61896f] whitespace-nowrap">Bill No.</th>
+<th class="py-4 px-6 text-xs font-bold uppercase tracking-wider text-[#61896f] whitespace-nowrap">Date &amp; Time</th>
+<th class="py-4 px-6 text-xs font-bold uppercase tracking-wider text-[#61896f] whitespace-nowrap">Customer</th>
+<th class="py-4 px-6 text-xs font-bold uppercase tracking-wider text-[#61896f] whitespace-nowrap text-right">Amount</th>
+<th class="py-4 px-6 text-xs font-bold uppercase tracking-wider text-[#61896f] whitespace-nowrap">Payment</th>
+<th class="py-4 px-6 text-xs font-bold uppercase tracking-wider text-[#61896f] whitespace-nowrap">Status</th>
+<th class="py-4 px-6 text-xs font-bold uppercase tracking-wider text-[#61896f] whitespace-nowrap text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#f0f4f2] text-sm">
+<!-- Row 1 -->
+<tr class="hover:bg-primary/5 transition-colors group cursor-pointer">
+<td class="py-4 px-6 font-mono font-medium text-slate-800">#INV-00924</td>
+<td class="py-4 px-6 text-slate-600">Oct 24, 10:42 AM</td>
+<td class="py-4 px-6">
+<div class="flex flex-col">
+<span class="font-medium text-slate-900">Michael Scott</span>
+<span class="text-xs text-slate-500">+1 (555) 012-3456</span>
+</div>
+</td>
+<td class="py-4 px-6 text-right font-mono font-bold text-slate-900">$142.50</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-gray-100 text-gray-700 font-medium text-xs">
+<span class="material-symbols-outlined text-[14px]">credit_card</span>
+                                    Card
+                                </span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-green-100 text-green-800 font-bold text-xs">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                    Completed
+                                </span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+<button class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900" title="Reprint Receipt">
+<span class="material-symbols-outlined text-[20px]">print</span>
+</button>
+<button class="p-2 rounded-lg text-slate-600 hover:bg-red-50 hover:text-red-600" title="Return/Refund">
+<span class="material-symbols-outlined text-[20px]">undo</span>
+</button>
+<button class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-primary" title="Details">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-primary/5 transition-colors group cursor-pointer">
+<td class="py-4 px-6 font-mono font-medium text-slate-800">#INV-00923</td>
+<td class="py-4 px-6 text-slate-600">Oct 24, 10:38 AM</td>
+<td class="py-4 px-6">
+<span class="text-slate-500 italic">Walk-in Customer</span>
+</td>
+<td class="py-4 px-6 text-right font-mono font-bold text-slate-900">$12.00</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-gray-100 text-gray-700 font-medium text-xs">
+<span class="material-symbols-outlined text-[14px]">payments</span>
+                                    Cash
+                                </span>
+</td>
+<td class="py-4 px-6">
+<div class="flex gap-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-green-100 text-green-800 font-bold text-xs">
+                                        Completed
+                                    </span>
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-amber-50 text-amber-600 font-medium text-xs border border-amber-100" title="Data pending upload to cloud">
+<span class="material-symbols-outlined text-[14px]">cloud_off</span>
+<span class="hidden xl:inline">Pending Sync</span>
+</span>
+</div>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+<button class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+<span class="material-symbols-outlined text-[20px]">print</span>
+</button>
+<button class="p-2 rounded-lg text-slate-600 hover:bg-red-50 hover:text-red-600">
+<span class="material-symbols-outlined text-[20px]">undo</span>
+</button>
+<button class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-primary">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-primary/5 transition-colors group cursor-pointer bg-slate-50/50">
+<td class="py-4 px-6 font-mono font-medium text-slate-500 line-through decoration-slate-400">#INV-00922</td>
+<td class="py-4 px-6 text-slate-400">Oct 24, 09:15 AM</td>
+<td class="py-4 px-6">
+<div class="flex flex-col">
+<span class="font-medium text-slate-500">Dwight Schrute</span>
+<span class="text-xs text-slate-400">+1 (555) 019-9999</span>
+</div>
+</td>
+<td class="py-4 px-6 text-right font-mono font-bold text-slate-500 line-through">$89.99</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-gray-50 text-gray-500 font-medium text-xs border border-gray-200">
+<span class="material-symbols-outlined text-[14px]">credit_card</span>
+                                    Card
+                                </span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-100 text-red-800 font-bold text-xs">
+<span class="material-symbols-outlined text-[14px]">replay</span>
+                                    Refunded
+                                </span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+<button class="p-2 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-900" title="View Original">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-primary/5 transition-colors group cursor-pointer">
+<td class="py-4 px-6 font-mono font-medium text-slate-800">#INV-00921</td>
+<td class="py-4 px-6 text-slate-600">Oct 23, 05:45 PM</td>
+<td class="py-4 px-6">
+<span class="text-slate-500 italic">Walk-in Customer</span>
+</td>
+<td class="py-4 px-6 text-right font-mono font-bold text-slate-900">$210.00</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-gray-100 text-gray-700 font-medium text-xs">
+<span class="material-symbols-outlined text-[14px]">qr_code_2</span>
+                                    QR Pay
+                                </span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-green-100 text-green-800 font-bold text-xs">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                    Completed
+                                </span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+<button class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+<span class="material-symbols-outlined text-[20px]">print</span>
+</button>
+<button class="p-2 rounded-lg text-slate-600 hover:bg-red-50 hover:text-red-600">
+<span class="material-symbols-outlined text-[20px]">undo</span>
+</button>
+<button class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-primary">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-primary/5 transition-colors group cursor-pointer">
+<td class="py-4 px-6 font-mono font-medium text-slate-800">#INV-00920</td>
+<td class="py-4 px-6 text-slate-600">Oct 23, 05:30 PM</td>
+<td class="py-4 px-6">
+<div class="flex flex-col">
+<span class="font-medium text-slate-900">Jim Halpert</span>
+<span class="text-xs text-slate-500">+1 (555) 010-2222</span>
+</div>
+</td>
+<td class="py-4 px-6 text-right font-mono font-bold text-slate-900">$45.50</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-gray-100 text-gray-700 font-medium text-xs">
+<span class="material-symbols-outlined text-[14px]">credit_card</span>
+                                    Card
+                                </span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-green-100 text-green-800 font-bold text-xs">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                    Completed
+                                </span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+<button class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+<span class="material-symbols-outlined text-[20px]">print</span>
+</button>
+<button class="p-2 rounded-lg text-slate-600 hover:bg-red-50 hover:text-red-600">
+<span class="material-symbols-outlined text-[20px]">undo</span>
+</button>
+<button class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-primary">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="border-t border-[#f0f4f2] p-4 flex items-center justify-between bg-white z-20">
+<span class="text-sm text-slate-500">Showing <span class="font-bold text-slate-800">1-5</span> of <span class="font-bold text-slate-800">1,204</span> results</span>
+<div class="flex gap-2">
+<button class="h-9 px-3 rounded-md border border-[#f0f4f2] text-slate-500 hover:border-primary hover:text-primary disabled:opacity-50 disabled:cursor-not-allowed">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="h-9 px-3 min-w-[36px] rounded-md bg-primary text-[#102216] font-bold text-sm">1</button>
+<button class="h-9 px-3 min-w-[36px] rounded-md border border-[#f0f4f2] text-slate-600 hover:bg-[#f0f4f2] text-sm">2</button>
+<button class="h-9 px-3 min-w-[36px] rounded-md border border-[#f0f4f2] text-slate-600 hover:bg-[#f0f4f2] text-sm">3</button>
+<span class="h-9 flex items-center justify-center text-slate-400">...</span>
+<button class="h-9 px-3 rounded-md border border-[#f0f4f2] text-slate-500 hover:border-primary hover:text-primary">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

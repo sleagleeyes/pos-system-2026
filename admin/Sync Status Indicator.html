@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sync Status Indicator - Retail POS</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111813] antialiased">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e5e7eb] bg-white px-10 py-3 shadow-sm">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-[#111813]">
+<div class="size-8 flex items-center justify-center rounded-lg bg-primary/20 text-green-700">
+<span class="material-symbols-outlined">point_of_sale</span>
+</div>
+<h2 class="text-[#111813] text-lg font-bold leading-tight tracking-[-0.015em]">Retail POS</h2>
+</div>
+<label class="hidden md:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-[#61896f] flex border-none bg-[#f0f4f2] items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#111813] focus:outline-0 focus:ring-0 border-none bg-[#f0f4f2] focus:border-none h-full placeholder:text-[#61896f] px-4 rounded-l-none border-l-0 pl-2 text-sm font-normal leading-normal" placeholder="Search orders, items..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<nav class="hidden lg:flex items-center gap-8">
+<a class="text-[#111813] hover:text-green-700 text-sm font-medium leading-normal transition-colors" href="#">Dashboard</a>
+<a class="text-[#111813] hover:text-green-700 text-sm font-medium leading-normal transition-colors" href="#">Sales</a>
+<a class="text-[#111813] hover:text-green-700 text-sm font-medium leading-normal transition-colors" href="#">Inventory</a>
+<a class="text-[#111813] hover:text-green-700 text-sm font-medium leading-normal transition-colors" href="#">Customers</a>
+<a class="text-[#111813] hover:text-green-700 text-sm font-medium leading-normal transition-colors" href="#">Reports</a>
+</nav>
+<div class="h-6 w-px bg-gray-200 hidden lg:block"></div>
+<div class="flex gap-3">
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary hover:bg-[#0fd650] transition-colors text-[#111813] text-sm font-bold leading-normal tracking-[0.015em] shadow-sm">
+<span class="material-symbols-outlined mr-2 text-[18px]">cloud_done</span>
+<span class="truncate">Online</span>
+</button>
+<button class="flex size-10 cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-[#f0f4f2] hover:bg-[#e2e8e4] transition-colors text-[#111813]">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="flex size-10 cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-[#f0f4f2] hover:bg-[#e2e8e4] transition-colors text-[#111813]">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-white shadow-sm" data-alt="User profile avatar showing a smiling person" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBGvGbi0bj4JBMD4Tbx7ZJSFR794DpPmEz6qU5X5zxWsayKHOsLnqPZHPyWuYq1BjddLAdrtZqycsO5SgakIUR60xflhuMY0ecRdBHID6ciJQs1VqXTHgomfZCcJHF3qAVxjKWicpsY8kM3oijXVAyEinRteVvUdgLho6daYWO2k1PyPrrfLU5kB8ptIxfaTR4cRWUYxIe4QZAY1xvM8SMwfv89CIdeqE-YitxJCge_ESH8n_fKNbEa_QMYeo_FSOPw6_cFtgxKGWs");'></div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="layout-container flex h-full grow flex-col px-6 md:px-12 xl:px-40 py-8 w-full max-w-[1440px] mx-auto">
+<!-- Page Heading -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-gray-200">
+<div class="flex flex-col gap-2">
+<h1 class="text-[#111813] text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em]">Cloud Synchronization</h1>
+<p class="text-[#61896f] text-base font-normal max-w-2xl">
+                    Real-time status of your data connectivity. Your system automatically switches between online and offline modes to ensure zero downtime.
+                </p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center rounded-lg h-11 px-6 bg-white border border-gray-200 text-[#111813] hover:bg-gray-50 text-sm font-bold shadow-sm transition-all">
+                    View Sync Logs
+                </button>
+<button class="flex items-center justify-center rounded-lg h-11 px-6 bg-[#111813] text-white hover:bg-black text-sm font-bold shadow-md transition-all">
+<span class="material-symbols-outlined mr-2 text-[18px] animate-spin hidden">sync</span> 
+                    Force Sync Now
+                </button>
+</div>
+</div>
+<!-- Stats Overview -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 py-8">
+<!-- Card 1: Connection Status -->
+<div class="flex flex-col gap-4 rounded-xl p-6 bg-white border border-[#e5e7eb] shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-8xl text-primary">wifi</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-green-100 flex items-center justify-center text-green-700">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<p class="text-[#61896f] text-sm font-semibold uppercase tracking-wider">System Status</p>
+</div>
+<div>
+<p class="text-[#111813] text-3xl font-bold leading-tight">Online</p>
+<p class="text-sm text-gray-500 mt-1">Connected to US-East-1</p>
+</div>
+</div>
+<!-- Card 2: Pending Items -->
+<div class="flex flex-col gap-4 rounded-xl p-6 bg-white border border-[#e5e7eb] shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-8xl text-orange-500">upload_file</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-700">
+<span class="material-symbols-outlined">cloud_upload</span>
+</div>
+<p class="text-[#61896f] text-sm font-semibold uppercase tracking-wider">Pending Uploads</p>
+</div>
+<div>
+<p class="text-[#111813] text-3xl font-bold leading-tight">0 Items</p>
+<p class="text-sm text-gray-500 mt-1">All local data is backed up</p>
+</div>
+</div>
+<!-- Card 3: Last Sync -->
+<div class="flex flex-col gap-4 rounded-xl p-6 bg-white border border-[#e5e7eb] shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-8xl text-gray-400">history</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-purple-50 flex items-center justify-center text-purple-700">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<p class="text-[#61896f] text-sm font-semibold uppercase tracking-wider">Last Sync</p>
+</div>
+<div>
+<p class="text-[#111813] text-3xl font-bold leading-tight">Just now</p>
+<p class="text-sm text-gray-500 mt-1">Next auto-sync in 59s</p>
+</div>
+</div>
+</div>
+<!-- Split Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column: Recent Activity Log -->
+<div class="lg:col-span-2 flex flex-col gap-6">
+<div class="rounded-xl bg-white border border-[#e5e7eb] shadow-sm overflow-hidden">
+<div class="px-6 py-5 border-b border-[#f0f4f2] flex justify-between items-center">
+<h3 class="text-[#111813] text-lg font-bold">Recent Sync Activity</h3>
+<button class="text-sm text-green-700 font-medium hover:underline">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-[#f9fafb] border-b border-[#f0f4f2]">
+<th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Time</th>
+<th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Event Type</th>
+<th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Reference ID</th>
+<th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#f0f4f2]">
+<tr class="hover:bg-gray-50 transition-colors">
+<td class="px-6 py-4 text-sm text-[#111813] font-medium whitespace-nowrap">10:42:15 AM</td>
+<td class="px-6 py-4 text-sm text-gray-600">Sales Transaction</td>
+<td class="px-6 py-4 text-sm text-gray-500 font-mono">#ORD-9928-XJ</td>
+<td class="px-6 py-4 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+<span class="size-1.5 rounded-full bg-green-600"></span> Synced
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 transition-colors">
+<td class="px-6 py-4 text-sm text-[#111813] font-medium whitespace-nowrap">10:40:02 AM</td>
+<td class="px-6 py-4 text-sm text-gray-600">Inventory Adjustment</td>
+<td class="px-6 py-4 text-sm text-gray-500 font-mono">#INV-BATCH-04</td>
+<td class="px-6 py-4 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+<span class="size-1.5 rounded-full bg-green-600"></span> Synced
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 transition-colors">
+<td class="px-6 py-4 text-sm text-[#111813] font-medium whitespace-nowrap">10:35:55 AM</td>
+<td class="px-6 py-4 text-sm text-gray-600">Customer Update</td>
+<td class="px-6 py-4 text-sm text-gray-500 font-mono">#CUST-8821</td>
+<td class="px-6 py-4 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+<span class="size-1.5 rounded-full bg-green-600"></span> Synced
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 transition-colors">
+<td class="px-6 py-4 text-sm text-[#111813] font-medium whitespace-nowrap">10:30:12 AM</td>
+<td class="px-6 py-4 text-sm text-gray-600">System Log</td>
+<td class="px-6 py-4 text-sm text-gray-500 font-mono">#SYS-LOG-22</td>
+<td class="px-6 py-4 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+<span class="size-1.5 rounded-full bg-green-600"></span> Synced
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 transition-colors">
+<td class="px-6 py-4 text-sm text-[#111813] font-medium whitespace-nowrap">09:15:00 AM</td>
+<td class="px-6 py-4 text-sm text-gray-600">End of Shift Report</td>
+<td class="px-6 py-4 text-sm text-gray-500 font-mono">#RPT-SHIFT-A</td>
+<td class="px-6 py-4 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+<span class="size-1.5 rounded-full bg-green-600"></span> Synced
+                                        </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Offline Illustration Area (Contextual) -->
+<div class="rounded-xl bg-blue-50 border border-blue-100 p-6 flex flex-row items-center gap-6">
+<div class="hidden sm:block size-16 rounded-full bg-blue-100 shrink-0 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined text-3xl">wifi_tethering</span>
+</div>
+<div class="flex-1">
+<h4 class="text-[#111813] text-base font-bold mb-1">Offline-First Architecture Active</h4>
+<p class="text-sm text-gray-600">Your POS is designed to work seamlessly without internet. All transactions are stored locally with AES-256 encryption until connectivity is restored.</p>
+</div>
+</div>
+</div>
+<!-- Right Column: Categories & Diagnostics -->
+<div class="flex flex-col gap-6">
+<!-- Data Categories Card -->
+<div class="rounded-xl bg-white border border-[#e5e7eb] shadow-sm p-6">
+<h3 class="text-[#111813] text-lg font-bold mb-6">Data Consistency</h3>
+<div class="flex flex-col gap-6">
+<!-- Category 1 -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-gray-400 text-sm">receipt_long</span>
+<p class="text-[#111813] text-sm font-medium">Sales Transactions</p>
+</div>
+<p class="text-[#111813] text-xs font-bold">100%</p>
+</div>
+<div class="h-2 w-full rounded-full bg-[#f0f4f2] overflow-hidden">
+<div class="h-full rounded-full bg-primary" style="width: 100%;"></div>
+</div>
+</div>
+<!-- Category 2 -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-gray-400 text-sm">inventory_2</span>
+<p class="text-[#111813] text-sm font-medium">Inventory Levels</p>
+</div>
+<p class="text-[#111813] text-xs font-bold">100%</p>
+</div>
+<div class="h-2 w-full rounded-full bg-[#f0f4f2] overflow-hidden">
+<div class="h-full rounded-full bg-primary" style="width: 100%;"></div>
+</div>
+</div>
+<!-- Category 3 -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-gray-400 text-sm">group</span>
+<p class="text-[#111813] text-sm font-medium">Customer Profiles</p>
+</div>
+<p class="text-[#111813] text-xs font-bold">100%</p>
+</div>
+<div class="h-2 w-full rounded-full bg-[#f0f4f2] overflow-hidden">
+<div class="h-full rounded-full bg-primary" style="width: 100%;"></div>
+</div>
+</div>
+<!-- Category 4 -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-gray-400 text-sm">settings</span>
+<p class="text-[#111813] text-sm font-medium">Global Settings</p>
+</div>
+<p class="text-[#111813] text-xs font-bold">Up to date</p>
+</div>
+<div class="h-2 w-full rounded-full bg-[#f0f4f2] overflow-hidden">
+<div class="h-full rounded-full bg-gray-400" style="width: 100%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Network Diagnostics -->
+<div class="rounded-xl bg-white border border-[#e5e7eb] shadow-sm p-6">
+<h3 class="text-[#111813] text-lg font-bold mb-4">Network Diagnostics</h3>
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between border-b border-gray-100 pb-3">
+<span class="text-gray-500 text-sm">Latency</span>
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-primary"></span>
+<span class="text-[#111813] font-mono text-sm font-medium">24ms</span>
+</div>
+</div>
+<div class="flex items-center justify-between border-b border-gray-100 pb-3">
+<span class="text-gray-500 text-sm">Packet Loss</span>
+<span class="text-[#111813] font-mono text-sm font-medium">0%</span>
+</div>
+<div class="flex items-center justify-between border-b border-gray-100 pb-3">
+<span class="text-gray-500 text-sm">Bandwidth</span>
+<span class="text-[#111813] font-mono text-sm font-medium">45 Mbps</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-gray-500 text-sm">Server Version</span>
+<span class="text-[#111813] font-mono text-sm font-medium">v4.2.0-stable</span>
+</div>
+</div>
+<button class="mt-6 w-full py-2 text-sm text-gray-500 hover:text-gray-900 border border-transparent hover:border-gray-200 rounded transition-all">
+                        Run Diagnostics
+                    </button>
+</div>
+<!-- Help Card -->
+<div class="rounded-xl bg-gray-900 p-6 text-white bg-cover bg-center relative overflow-hidden" data-alt="Abstract dark gradient pattern background" style='background-image: linear-gradient(rgba(17, 24, 19, 0.9), rgba(17, 24, 19, 0.9)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuB8aIlen6ltXRh6iS7cQQM9q4NDVnVsf9ogjcr92T7pk0gaQmWHerPgLA2nFzhD0nIFyvNtOJEjRjVpP2WBMdyBwVpNqGOXduJFd04X0iRLmC4lkgHRDzNaLySNdlP5TcF8bbTzQJyI3rxq1XcsEHOGWRi5KKqxvVfAozMsAWoT-H1Sq0Hjx1UZabKJLo-gOYEAP84cQyyFhf3Y4P9wqSDi2ul3b9hvDdMFhBFJIgaaXtCrpiraoPMswyfnpGHvovw7vPo3KA58oiw");'>
+<div class="relative z-10">
+<span class="material-symbols-outlined text-primary text-3xl mb-3">support_agent</span>
+<h4 class="font-bold text-lg mb-2">Need Help?</h4>
+<p class="text-gray-300 text-sm mb-4">Having trouble syncing your data? Contact our 24/7 support line.</p>
+<a class="text-primary text-sm font-bold hover:underline" href="#">Contact Support →</a>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

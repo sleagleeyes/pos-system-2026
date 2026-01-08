@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Close Register (Z-Report)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "primary-content": "#043213",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                        "surface": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "md": "0.375rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for cleaner look if needed */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        
+        /* Tabular nums for financial data */
+        .tabular-nums {
+            font-feature-settings: "tnum";
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+<body class="bg-background-light text-[#111813] font-body min-h-screen flex flex-col antialiased">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 bg-white border-b border-[#e5e7eb] px-6 py-3 shadow-sm">
+<div class="max-w-[1440px] mx-auto flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center size-10 rounded-full bg-primary/10 text-primary-content">
+<span class="material-symbols-outlined">point_of_sale</span>
+</div>
+<div>
+<h2 class="text-[#111813] text-lg font-bold leading-tight tracking-[-0.015em]">Close Register #004</h2>
+<p class="text-sm text-gray-500">Z-Report • Oct 24, 2023 • 8:45 PM</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center gap-2 h-10 px-4 rounded-lg bg-gray-100 hover:bg-gray-200 text-[#111813] text-sm font-semibold transition-colors">
+<span class="material-symbols-outlined text-[20px]">close</span>
+<span>Cancel</span>
+</button>
+<div class="h-8 w-[1px] bg-gray-200 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-semibold leading-none">Sarah Jenkins</p>
+<p class="text-xs text-gray-500 leading-none mt-1">Cashier ID: 8921</p>
+</div>
+<div class="bg-gray-200 bg-center bg-no-repeat bg-cover rounded-full size-10 border-2 border-white shadow-sm" data-alt="User profile picture of Sarah Jenkins" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDziFcU1lC8cg45LOCOTgh1B5A2cd9pbZbcybspB_nozxm86-ncmw3UShi1V_M8lofEs-HQ7sbgzUBLDA-kbAVOaGjN5KM1osmSrn5yiz5FVsjBgR3cp6MfddOoXzdzzqTsrSatCYzZ2mxC-K9KmRL9BNu0Z4AvZxH9ZVLHxPZc_0bXJm_iljRKEltxfjOlbsYrWWXILeTxCjtbVtPAYf0ZlBVV0ajwvx3yksqGU12URmvht5s24jfWbhKtVO9Fi729q-O3aS61QN4");'>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow w-full max-w-[1440px] mx-auto p-6 lg:p-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 h-full">
+<!-- Left Column: Inputs -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<!-- Intro Section -->
+<div>
+<h1 class="text-2xl font-bold tracking-tight text-gray-900">Cash Count Inputs</h1>
+<p class="text-gray-500 mt-1">Reconcile your cash drawer by counting bills and coins. Enter the quantities below.</p>
+</div>
+<!-- Bills Section -->
+<div class="bg-white rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-gray-100 overflow-hidden">
+<div class="px-6 py-4 border-b border-gray-100 flex items-center gap-2 bg-gray-50/50">
+<span class="material-symbols-outlined text-green-600">payments</span>
+<h3 class="font-semibold text-gray-900">Bills</h3>
+</div>
+<div class="p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- $100 -->
+<label class="flex flex-col gap-2 group">
+<span class="text-sm font-medium text-gray-700">$100 Bills</span>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 font-medium">x</span>
+<input class="w-full pl-8 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all tabular-nums font-medium text-lg text-right group-hover:bg-white group-hover:border-gray-300" placeholder="0" type="number"/>
+</div>
+</label>
+<!-- $50 -->
+<label class="flex flex-col gap-2 group">
+<span class="text-sm font-medium text-gray-700">$50 Bills</span>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 font-medium">x</span>
+<input class="w-full pl-8 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all tabular-nums font-medium text-lg text-right group-hover:bg-white group-hover:border-gray-300" placeholder="0" type="number"/>
+</div>
+</label>
+<!-- $20 -->
+<label class="flex flex-col gap-2 group">
+<span class="text-sm font-medium text-gray-700">$20 Bills</span>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 font-medium">x</span>
+<input autofocus="" class="w-full pl-8 pr-4 py-3 bg-white border-2 border-primary/50 ring-2 ring-primary/10 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all tabular-nums font-medium text-lg text-right text-gray-900" placeholder="0" type="number" value="45"/>
+</div>
+</label>
+<!-- $10 -->
+<label class="flex flex-col gap-2 group">
+<span class="text-sm font-medium text-gray-700">$10 Bills</span>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 font-medium">x</span>
+<input class="w-full pl-8 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all tabular-nums font-medium text-lg text-right group-hover:bg-white group-hover:border-gray-300" placeholder="0" type="number"/>
+</div>
+</label>
+<!-- $5 -->
+<label class="flex flex-col gap-2 group">
+<span class="text-sm font-medium text-gray-700">$5 Bills</span>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 font-medium">x</span>
+<input class="w-full pl-8 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all tabular-nums font-medium text-lg text-right group-hover:bg-white group-hover:border-gray-300" placeholder="0" type="number"/>
+</div>
+</label>
+<!-- $1 -->
+<label class="flex flex-col gap-2 group">
+<span class="text-sm font-medium text-gray-700">$1 Bills</span>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 font-medium">x</span>
+<input class="w-full pl-8 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all tabular-nums font-medium text-lg text-right group-hover:bg-white group-hover:border-gray-300" placeholder="0" type="number"/>
+</div>
+</label>
+</div>
+</div>
+<!-- Coins Section -->
+<div class="bg-white rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-gray-100 overflow-hidden">
+<div class="px-6 py-4 border-b border-gray-100 flex items-center gap-2 bg-gray-50/50">
+<span class="material-symbols-outlined text-amber-600">monetization_on</span>
+<h3 class="font-semibold text-gray-900">Coins</h3>
+</div>
+<div class="p-6 grid grid-cols-2 sm:grid-cols-4 gap-6">
+<!-- Quarters -->
+<label class="flex flex-col gap-2 group">
+<span class="text-sm font-medium text-gray-700">Quarters</span>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 font-medium">x</span>
+<input class="w-full pl-8 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all tabular-nums font-medium text-lg text-right group-hover:bg-white group-hover:border-gray-300" placeholder="0" type="number"/>
+</div>
+</label>
+<!-- Dimes -->
+<label class="flex flex-col gap-2 group">
+<span class="text-sm font-medium text-gray-700">Dimes</span>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 font-medium">x</span>
+<input class="w-full pl-8 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all tabular-nums font-medium text-lg text-right group-hover:bg-white group-hover:border-gray-300" placeholder="0" type="number"/>
+</div>
+</label>
+<!-- Nickels -->
+<label class="flex flex-col gap-2 group">
+<span class="text-sm font-medium text-gray-700">Nickels</span>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 font-medium">x</span>
+<input class="w-full pl-8 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all tabular-nums font-medium text-lg text-right group-hover:bg-white group-hover:border-gray-300" placeholder="0" type="number"/>
+</div>
+</label>
+<!-- Pennies -->
+<label class="flex flex-col gap-2 group">
+<span class="text-sm font-medium text-gray-700">Pennies</span>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 font-medium">x</span>
+<input class="w-full pl-8 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all tabular-nums font-medium text-lg text-right group-hover:bg-white group-hover:border-gray-300" placeholder="0" type="number"/>
+</div>
+</label>
+</div>
+</div>
+<!-- Checks -->
+<div class="bg-white rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-gray-100 overflow-hidden">
+<div class="px-6 py-4 border-b border-gray-100 flex items-center gap-2 bg-gray-50/50">
+<span class="material-symbols-outlined text-blue-600">account_balance_wallet</span>
+<h3 class="font-semibold text-gray-900">Other Media</h3>
+</div>
+<div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+<label class="flex flex-col gap-2 group">
+<span class="text-sm font-medium text-gray-700">Checks Total Value</span>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 font-medium">$</span>
+<input class="w-full pl-8 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all tabular-nums font-medium text-lg text-right group-hover:bg-white group-hover:border-gray-300" placeholder="0.00" step="0.01" type="number"/>
+</div>
+</label>
+<label class="flex flex-col gap-2 group">
+<span class="text-sm font-medium text-gray-700">Gift Certificates</span>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 font-medium">$</span>
+<input class="w-full pl-8 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all tabular-nums font-medium text-lg text-right group-hover:bg-white group-hover:border-gray-300" placeholder="0.00" step="0.01" type="number"/>
+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- Right Column: Summary & Actions -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<!-- System Expectations Card -->
+<div class="bg-white rounded-xl shadow-[0_2px_12px_rgba(0,0,0,0.06)] border border-gray-100 p-6 flex flex-col">
+<h3 class="font-bold text-gray-900 mb-4 text-lg">System Totals</h3>
+<div class="flex flex-col gap-3 mb-6">
+<div class="flex justify-between items-center text-sm">
+<span class="text-gray-500">Opening Balance</span>
+<span class="font-medium tabular-nums">$200.00</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-gray-500">Cash Sales</span>
+<span class="font-medium tabular-nums">$1,450.50</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-gray-500">Drops / Withdrawals</span>
+<span class="font-medium tabular-nums text-red-600">-$500.00</span>
+</div>
+<div class="h-px bg-gray-100 my-1"></div>
+<div class="flex justify-between items-center text-base">
+<span class="font-bold text-gray-900">Expected in Drawer</span>
+<span class="font-bold tabular-nums text-gray-900">$1,150.50</span>
+</div>
+</div>
+<div class="bg-gray-50 rounded-lg p-4 border border-gray-100 mb-6">
+<div class="flex justify-between items-center mb-1">
+<span class="text-sm font-medium text-gray-600">Total Actual</span>
+<span class="text-xl font-bold text-gray-900 tabular-nums">$1,150.50</span>
+</div>
+<div class="text-xs text-gray-400">Sum of inputs</div>
+</div>
+<!-- Variance Indicator -->
+<div class="bg-primary/10 rounded-lg p-4 border border-primary/20 flex items-center justify-between">
+<div>
+<span class="block text-xs uppercase tracking-wider font-semibold text-primary-content opacity-70">Variance</span>
+<div class="flex items-center gap-1.5 text-green-700 mt-1">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span class="font-bold text-sm">Balanced</span>
+</div>
+</div>
+<span class="text-2xl font-bold text-primary-content tabular-nums tracking-tight">$0.00</span>
+</div>
+</div>
+<!-- Notes & Actions -->
+<div class="bg-white rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-gray-100 p-6 flex flex-col gap-6">
+<label class="flex flex-col gap-2">
+<span class="text-sm font-medium text-gray-700">Notes (Optional)</span>
+<textarea class="w-full p-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all text-sm resize-none placeholder-gray-400" placeholder="e.g. Discrepancy due to window cleaner payment..." rows="3"></textarea>
+</label>
+<div class="flex flex-col gap-3 mt-2">
+<button class="w-full bg-primary hover:bg-[#0fd651] text-[#043213] h-12 rounded-lg font-bold text-base shadow-sm transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">lock</span>
+                            Close Register
+                        </button>
+<button class="w-full bg-white border border-gray-200 hover:bg-gray-50 text-gray-700 h-10 rounded-lg font-semibold text-sm transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">print</span>
+                            Print Z-Report
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Open Register - POS</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "primary-dark": "#0ea341", // Darker shade for text contrast
+                        "background-light": "#f8fafc", // slate-50
+                        "surface-light": "#ffffff",
+                        "surface-offset": "#f1f5f9", // slate-100
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+        .numpad-btn {
+            transition: all 0.1s ease-in-out;
+        }
+        .numpad-btn:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body class="bg-background-light text-slate-900 h-screen flex flex-col overflow-hidden">
+<header class="flex-none flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 bg-surface-light px-8 py-4 shadow-sm z-10">
+<div class="flex items-center gap-4 text-slate-900">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-green-600">point_of_sale</span>
+<span class="text-xl font-bold tracking-tight">NexusPOS</span>
+</div>
+<div class="h-6 w-px bg-slate-200 mx-2"></div>
+<div class="flex flex-col">
+<h2 class="text-slate-900 text-base font-bold leading-tight tracking-[-0.015em]">Wednesday, Oct 25</h2>
+<span class="text-slate-500 text-xs font-medium">08:30 AM</span>
+</div>
+</div>
+<div class="flex items-center justify-end gap-6">
+<div class="flex flex-col items-end mr-2 hidden md:flex">
+<span class="text-sm font-bold text-slate-900">Sarah Jenkins</span>
+<span class="text-xs text-slate-500">Cashier #042</span>
+</div>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 border-2 border-slate-200 shadow-sm" data-alt="Portrait of the current cashier user" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBCUee9F6yEiYfaVyZvrvRYvSrKxXoI33cQuWrayeZ1s_PEJLL0_S5v-vIRSI9pjHt8OEB23nHydtJ23VDEUTMZPmPPRSvM-XwEIYNGXWO9GGaq0mgsmKet8DzubFqGH4LiK3Y6FJfALUjmYwvtGeYjIB2YbwYDn70q0K6e2a7MvLUiH0Bw6Ss6gYXnHUfPBVuv6Qxgpkhshit8PxjQ5lP4ncBzmJsHmp-OET8aV7TiDmKZgewWo8y-sAzHxGOdwx6AgDOC8RdOTdw");'></div>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold leading-normal transition-colors border border-slate-200">
+<span class="truncate">Logout</span>
+</button>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center justify-center p-6 relative overflow-y-auto bg-background-light">
+<div class="absolute top-6 left-1/2 -translate-x-1/2">
+<div class="flex items-center gap-2 bg-white border border-red-200 rounded-full px-4 py-1.5 shadow-sm">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+</span>
+<p class="text-red-600 text-xs font-bold uppercase tracking-wider">Register Closed</p>
+<span class="text-slate-300 text-xs">•</span>
+<span class="material-symbols-outlined text-slate-400 text-[16px]">wifi_off</span>
+<p class="text-slate-500 text-xs font-medium">Offline Mode</p>
+</div>
+</div>
+<div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-8 h-full max-h-[700px]">
+<div class="lg:col-span-7 flex flex-col justify-center">
+<div class="flex flex-col gap-2 mb-8">
+<h1 class="text-slate-900 text-5xl font-black leading-tight tracking-[-0.033em]">Open Register</h1>
+<p class="text-slate-500 text-lg font-normal">Enter your starting cash float to begin the shift.</p>
+</div>
+<div class="mb-6">
+<label class="block text-slate-500 text-sm font-medium mb-2 uppercase tracking-wider">Opening Amount ($)</label>
+<div class="relative group">
+<span class="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400 text-4xl font-light">$</span>
+<input autofocus="" class="w-full bg-white border-2 border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/20 rounded-2xl text-6xl font-bold text-slate-900 placeholder-slate-300 py-8 pl-14 pr-6 outline-none transition-all shadow-sm" placeholder="0.00" type="text" value="150.00"/>
+<div class="absolute right-6 top-1/2 -translate-y-1/2">
+<span class="material-symbols-outlined text-green-600 text-3xl">edit</span>
+</div>
+</div>
+</div>
+<div class="mb-6">
+<p class="text-slate-500 text-xs font-medium mb-3 uppercase tracking-wider">Quick Select</p>
+<div class="flex gap-3 flex-wrap">
+<button class="flex-1 h-12 min-w-[80px] rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-primary/50 text-slate-600 font-semibold transition-all active:scale-95 shadow-sm">
+                        $100
+                    </button>
+<button class="flex-1 h-12 min-w-[80px] rounded-xl bg-primary text-slate-900 font-bold shadow-lg shadow-green-400/20 transition-all active:scale-95 ring-2 ring-primary ring-offset-2 ring-offset-background-light">
+                        $150
+                    </button>
+<button class="flex-1 h-12 min-w-[80px] rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-primary/50 text-slate-600 font-semibold transition-all active:scale-95 shadow-sm">
+                        $200
+                    </button>
+<button class="flex-1 h-12 min-w-[80px] rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-primary/50 text-slate-600 font-semibold transition-all active:scale-95 shadow-sm">
+                        $300
+                    </button>
+<button class="flex-1 h-12 min-w-[80px] rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-primary/50 text-slate-600 font-semibold transition-all active:scale-95 shadow-sm">
+                        $500
+                    </button>
+</div>
+</div>
+<div class="flex-1 min-h-[100px]">
+<label class="block text-slate-500 text-sm font-medium mb-2 uppercase tracking-wider">Notes (Optional)</label>
+<textarea class="w-full h-full bg-white border border-slate-200 focus:border-primary/50 focus:ring-0 rounded-xl text-slate-900 p-4 resize-none placeholder:text-slate-400 text-base shadow-sm" placeholder="e.g. Float short $5 from bank..."></textarea>
+</div>
+</div>
+<div class="lg:col-span-5 flex flex-col h-full justify-center">
+<div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-xl h-auto">
+<div class="grid grid-cols-3 gap-4 h-full">
+<button class="numpad-btn aspect-[4/3] rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 hover:border-slate-300 text-slate-900 text-2xl font-semibold shadow-sm">1</button>
+<button class="numpad-btn aspect-[4/3] rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 hover:border-slate-300 text-slate-900 text-2xl font-semibold shadow-sm">2</button>
+<button class="numpad-btn aspect-[4/3] rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 hover:border-slate-300 text-slate-900 text-2xl font-semibold shadow-sm">3</button>
+<button class="numpad-btn aspect-[4/3] rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 hover:border-slate-300 text-slate-900 text-2xl font-semibold shadow-sm">4</button>
+<button class="numpad-btn aspect-[4/3] rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 hover:border-slate-300 text-slate-900 text-2xl font-semibold shadow-sm">5</button>
+<button class="numpad-btn aspect-[4/3] rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 hover:border-slate-300 text-slate-900 text-2xl font-semibold shadow-sm">6</button>
+<button class="numpad-btn aspect-[4/3] rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 hover:border-slate-300 text-slate-900 text-2xl font-semibold shadow-sm">7</button>
+<button class="numpad-btn aspect-[4/3] rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 hover:border-slate-300 text-slate-900 text-2xl font-semibold shadow-sm">8</button>
+<button class="numpad-btn aspect-[4/3] rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 hover:border-slate-300 text-slate-900 text-2xl font-semibold shadow-sm">9</button>
+<button class="numpad-btn aspect-[4/3] rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 hover:border-slate-300 text-slate-900 text-2xl font-semibold shadow-sm">.</button>
+<button class="numpad-btn aspect-[4/3] rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 hover:border-slate-300 text-slate-900 text-2xl font-semibold shadow-sm">0</button>
+<button class="numpad-btn aspect-[4/3] rounded-xl bg-red-50 border border-red-100 hover:bg-red-100 hover:border-red-200 group text-red-600 text-xl font-semibold flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined">backspace</span>
+</button>
+<button class="numpad-btn col-span-3 h-20 mt-2 rounded-xl bg-primary hover:bg-[#0fd650] text-slate-900 text-xl font-black uppercase tracking-wide flex items-center justify-center gap-3 shadow-lg shadow-green-500/30">
+<span>Open Register</span>
+<span class="material-symbols-outlined text-2xl font-bold">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="flex-none py-4 px-8 border-t border-slate-200 bg-surface-light">
+<div class="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
+<div class="flex items-center gap-6">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">store</span>
+                Location: <strong class="text-slate-900">Main Store (Downtown)</strong>
+</span>
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">computer</span>
+                Register ID: <strong class="text-slate-900">#004</strong>
+</span>
+</div>
+<div class="flex items-center gap-2 opacity-60">
+<span>Version 2.4.1</span>
+</div>
+</div>
+</footer>
+
+</body></html>

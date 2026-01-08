@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Purchase Orders (GRN)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a2e22",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111813] dark:text-white overflow-x-hidden antialiased">
+<div class="flex h-screen w-full overflow-hidden">
+<!-- SideNavBar -->
+<aside class="w-64 flex-shrink-0 bg-surface-light dark:bg-surface-dark border-r border-[#e5e7eb] dark:border-[#2a3c30] flex flex-col justify-between hidden md:flex z-20">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-8">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 shadow-sm" data-alt="Abstract green geometric logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuATH7o__JGMwHqo3iCNI8jABvzTIhn2KHC6Sazob5ahR67cR5l7ZYMIgvgKP5YUJ9blAhRCr_s3t8_Utggg1T_N-KKGqgvWtx5WHVv4atjJCJ0zv_mTS6p4b-8fZmCBQBDwqTD524MlmOMMIg6CHXQhus5rPjEr18qO1mYBVkk-KBZ4vgJ0wMbXztnv36SaJo3nsWl6rO-cupDjLvNSKsMhiGTJs_V2AhgTttD3lM8db96nv-R87vyN0A2jR_1wqmt-i_nszS2eBi0");'></div>
+<div class="flex flex-col">
+<h1 class="text-[#111813] dark:text-white text-base font-bold leading-normal">Retail POS</h1>
+<p class="text-[#61896f] text-xs font-normal leading-normal">Downtown Branch</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-[#f0f4f2] dark:hover:bg-[#233529] group transition-colors" href="#">
+<span class="material-symbols-outlined text-[#61896f] group-hover:text-[#111813] dark:text-[#8ba395] dark:group-hover:text-white">dashboard</span>
+<p class="text-[#111813] dark:text-[#e0e0e0] text-sm font-medium">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-[#f0f4f2] dark:hover:bg-[#233529] group transition-colors" href="#">
+<span class="material-symbols-outlined text-[#61896f] group-hover:text-[#111813] dark:text-[#8ba395] dark:group-hover:text-white">shopping_cart</span>
+<p class="text-[#111813] dark:text-[#e0e0e0] text-sm font-medium">Checkout</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-[#f0f4f2] dark:hover:bg-[#233529] group transition-colors" href="#">
+<span class="material-symbols-outlined text-[#61896f] group-hover:text-[#111813] dark:text-[#8ba395] dark:group-hover:text-white">inventory_2</span>
+<p class="text-[#111813] dark:text-[#e0e0e0] text-sm font-medium">Inventory</p>
+</a>
+<!-- Active State -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 dark:bg-primary/20 border-l-4 border-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-primary fill-1">receipt_long</span>
+<p class="text-[#111813] dark:text-white text-sm font-bold">Purchase Orders</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-[#f0f4f2] dark:hover:bg-[#233529] group transition-colors" href="#">
+<span class="material-symbols-outlined text-[#61896f] group-hover:text-[#111813] dark:text-[#8ba395] dark:group-hover:text-white">bar_chart</span>
+<p class="text-[#111813] dark:text-[#e0e0e0] text-sm font-medium">Reports</p>
+</a>
+</nav>
+</div>
+<div class="p-6 border-t border-[#e5e7eb] dark:border-[#2a3c30]">
+<div class="flex items-center gap-3 px-3 py-2 text-[#61896f] hover:text-[#111813] cursor-pointer">
+<span class="material-symbols-outlined">logout</span>
+<p class="text-sm font-medium">Logout</p>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<!-- TopNavBar -->
+<header class="flex-shrink-0 flex items-center justify-between whitespace-nowrap border-b border-[#e5e7eb] dark:border-[#2a3c30] bg-surface-light dark:bg-surface-dark px-6 py-3 z-10">
+<div class="flex items-center gap-4">
+<button class="md:hidden p-1 text-[#111813] dark:text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<!-- Breadcrumbs or simple context -->
+<div class="flex items-center text-sm text-[#61896f]">
+<span>Inventory</span>
+<span class="material-symbols-outlined text-base mx-1">chevron_right</span>
+<span class="font-medium text-[#111813] dark:text-white">Goods Received Note</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<!-- Status Indicator -->
+<div class="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-[#f0f4f2] dark:bg-[#233529] rounded-full">
+<div class="size-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-xs font-semibold text-[#111813] dark:text-white">System Online</span>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center justify-center size-10 rounded-lg hover:bg-[#f0f4f2] dark:hover:bg-[#233529] text-[#111813] dark:text-white transition-colors" title="Notifications">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center size-10 rounded-lg hover:bg-[#f0f4f2] dark:hover:bg-[#233529] text-[#111813] dark:text-white transition-colors" title="Settings">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-9 border border-[#e5e7eb] dark:border-[#2a3c30]" data-alt="User avatar portrait" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBFKeIC_O8GfL5sh9AnvoKWD9k1cMU_jeSIsT5rrJHQ2d6nwNmY1-LbKh4zpR4RBPCLuq9zICIfB_el3V6uhYj55Gve_lz6I-yQv45KPRmAnyLHzeJ07uapTeU_uBZrf-iEBjPdVHgYkNaXFaYm3zIBk0lUw9I8Bfh6TqRoMIS0sGAPz8S4V8tuCnRmaTr_MmMF-3uCHAAqnPm2vxSfHgOBAXVNZmVS9UTFTJCHXy_GSt2cO5icToSOZxHcEXEAcGEQ3V31mPxCv4I");'></div>
+</div>
+</header>
+<!-- Scrollable Page Content -->
+<div class="flex-1 overflow-y-auto p-6 md:p-8 pb-32">
+<div class="max-w-7xl mx-auto flex flex-col gap-6">
+<!-- Page Header & Actions -->
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-3">
+<h1 class="text-2xl md:text-3xl font-bold text-[#111813] dark:text-white tracking-tight">New Goods Received Note</h1>
+<div class="flex h-7 items-center justify-center gap-x-1.5 rounded-full bg-[#f0f4f2] dark:bg-[#233529] px-3">
+<span class="material-symbols-outlined text-sm text-[#61896f]">radio_button_unchecked</span>
+<span class="text-[#111813] dark:text-white text-xs font-semibold uppercase tracking-wide">Draft</span>
+</div>
+</div>
+<p class="text-[#61896f] text-sm">Record stock arrival from suppliers against PO #9921</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="h-10 px-4 rounded-lg bg-surface-light dark:bg-surface-dark border border-[#e5e7eb] dark:border-[#2a3c30] text-[#111813] dark:text-white text-sm font-medium hover:bg-[#f9fafb] dark:hover:bg-[#233529] transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">help</span>
+                                Guide
+                            </button>
+<button class="h-10 px-4 rounded-lg bg-surface-light dark:bg-surface-dark border border-[#e5e7eb] dark:border-[#2a3c30] text-[#111813] dark:text-white text-sm font-medium hover:bg-[#f9fafb] dark:hover:bg-[#233529] transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">print</span>
+                                Print Barcodes
+                            </button>
+</div>
+</div>
+<!-- Header Form -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-[#e5e7eb] dark:border-[#2a3c30] p-5">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Supplier Field -->
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-semibold text-[#61896f] uppercase tracking-wide">Supplier</label>
+<div class="relative">
+<select class="w-full h-11 pl-3 pr-10 rounded-lg border border-[#dbe6df] dark:border-[#2a3c30] bg-[#f0f4f2] dark:bg-[#15231b] text-[#111813] dark:text-white text-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none appearance-none cursor-pointer">
+<option disabled="" selected="" value="">Select Supplier...</option>
+<option value="1">Global Foods Distributors</option>
+<option value="2">Tech Supplies Inc.</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-[#61896f] pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Warehouse Field -->
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-semibold text-[#61896f] uppercase tracking-wide">Destination</label>
+<div class="relative">
+<select class="w-full h-11 pl-3 pr-10 rounded-lg border border-[#dbe6df] dark:border-[#2a3c30] bg-[#f0f4f2] dark:bg-[#15231b] text-[#111813] dark:text-white text-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none appearance-none cursor-pointer">
+<option value="main">Main Warehouse</option>
+<option selected="" value="downtown">Downtown Branch</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-[#61896f] pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Reference No -->
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-semibold text-[#61896f] uppercase tracking-wide">Ref / Invoice No.</label>
+<input class="w-full h-11 px-3 rounded-lg border border-[#dbe6df] dark:border-[#2a3c30] bg-[#f0f4f2] dark:bg-[#15231b] text-[#111813] dark:text-white text-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none placeholder-[#61896f]" placeholder="Enter ref number" type="text" value="INV-2023-001"/>
+</div>
+<!-- Date -->
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-semibold text-[#61896f] uppercase tracking-wide">Date Received</label>
+<input class="w-full h-11 px-3 rounded-lg border border-[#dbe6df] dark:border-[#2a3c30] bg-[#f0f4f2] dark:bg-[#15231b] text-[#111813] dark:text-white text-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none" type="date"/>
+</div>
+</div>
+</div>
+<!-- Items Grid -->
+<div class="flex flex-col bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-[#e5e7eb] dark:border-[#2a3c30] overflow-hidden min-h-[400px]">
+<!-- Search Bar -->
+<div class="p-4 border-b border-[#e5e7eb] dark:border-[#2a3c30] bg-[#fcfdfc] dark:bg-[#15231b]">
+<div class="relative max-w-2xl">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#61896f]">qr_code_scanner</span>
+<input class="w-full h-12 pl-10 pr-4 rounded-lg border border-[#dbe6df] dark:border-[#2a3c30] bg-white dark:bg-surface-dark text-[#111813] dark:text-white text-base focus:ring-2 focus:ring-primary focus:border-transparent outline-none shadow-sm" placeholder="Scan barcode or search product by name/SKU..." type="text"/>
+<div class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-2">
+<kbd class="hidden sm:inline-block px-2 py-0.5 text-xs text-[#61896f] bg-[#f0f4f2] dark:bg-[#233529] rounded border border-[#dbe6df] dark:border-[#2a3c30]">F2</kbd>
+<button class="p-1.5 hover:bg-[#f0f4f2] dark:hover:bg-[#233529] rounded text-primary font-bold text-sm">Add New</button>
+</div>
+</div>
+</div>
+<!-- Table -->
+<div class="overflow-x-auto flex-1">
+<table class="w-full text-left border-collapse">
+<thead class="bg-[#f0f4f2] dark:bg-[#15231b] sticky top-0 z-10">
+<tr>
+<th class="py-3 px-4 text-xs font-semibold text-[#61896f] uppercase tracking-wider w-[40%]">Product Details</th>
+<th class="py-3 px-4 text-xs font-semibold text-[#61896f] uppercase tracking-wider w-[12%] text-right">Cost Price</th>
+<th class="py-3 px-4 text-xs font-semibold text-[#61896f] uppercase tracking-wider w-[10%] text-center">Ordered</th>
+<th class="py-3 px-4 text-xs font-semibold text-[#61896f] uppercase tracking-wider w-[12%] text-center">Received</th>
+<th class="py-3 px-4 text-xs font-semibold text-[#61896f] uppercase tracking-wider w-[15%] text-right">Total</th>
+<th class="py-3 px-4 w-[5%]"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#e5e7eb] dark:divide-[#2a3c30]">
+<!-- Row 1 -->
+<tr class="group hover:bg-[#f9fafb] dark:hover:bg-[#233529] transition-colors">
+<td class="py-3 px-4 align-middle">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded bg-gray-100 dark:bg-gray-800 bg-center bg-cover flex-shrink-0" data-alt="Small product thumbnail of coffee bag" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBvwBmSartG-nlNuhiz0CLhL3gocGl_xGDajXvgsuWCRzNNheExMnCeB6oq0QC3c5adXmQVdysoeToi6sQRcXh4SVwWeMePlpvo6jyFKpsxSD6bTcYVXucAsYx0sUQG3WuyNLMAVCDrRYbcwFfjCQaJh7ZPAYbKEOaHxSOJtZpD2afEGsRIxcemggW3ykdqD9t4fsJ_GJ_QaRfPJEcAj1lsEq_Jfzi37vV5p79uUu6dryGa9-_LKdnHEA22HlMc5j6i6C0Cn5I7bwI");'></div>
+<div class="flex flex-col">
+<span class="text-sm font-medium text-[#111813] dark:text-white">Premium Arabica Coffee Beans 500g</span>
+<div class="flex items-center gap-2 text-xs text-[#61896f]">
+<span>SKU: CF-500-ARB</span>
+<span class="w-1 h-1 rounded-full bg-gray-300"></span>
+<span>Stock: 12</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 align-middle text-right">
+<input class="w-full text-right bg-transparent border-b border-transparent hover:border-[#dbe6df] focus:border-primary focus:ring-0 text-sm font-medium p-1 transition-colors" type="text" value="12.50"/>
+</td>
+<td class="py-3 px-4 align-middle text-center">
+<span class="text-sm text-[#61896f]">20</span>
+</td>
+<td class="py-3 px-4 align-middle">
+<input class="w-full h-9 rounded border border-[#dbe6df] dark:border-[#2a3c30] bg-white dark:bg-[#15231b] text-center text-sm font-bold text-[#111813] dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent shadow-sm" type="number" value="20"/>
+</td>
+<td class="py-3 px-4 align-middle text-right font-medium text-[#111813] dark:text-white">
+                                            $250.00
+                                        </td>
+<td class="py-3 px-4 align-middle text-center">
+<button class="text-[#61896f] hover:text-red-500 opacity-0 group-hover:opacity-100 transition-all p-1">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-[#f9fafb] dark:hover:bg-[#233529] transition-colors bg-primary/5 dark:bg-primary/10">
+<td class="py-3 px-4 align-middle">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded bg-gray-100 dark:bg-gray-800 bg-center bg-cover flex-shrink-0" data-alt="Small product thumbnail of oat milk carton" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAuQ4sEnCJtEpLqnG-qA6Vm7iJhx-BvIWRp8dIPka34cpw2E8MiVu8WOOYb4s-hHPYPF2UfqPfHNtc31jJwr848e-zrsSndiCb934qrSGVkqPXkW-ra8CIC8CcL78pcqHcVQh_4aVmi7OpeR7iK3psJi70Fijq4FJW6uOI0fvS6B_8mYqsxxrO59Qfx2NxcNvYnfzuMJeb6U9jGR-cyvDnLdY6CXFLz4trtmYoUs2MUzyYDgxy9pS2sLihdAWEc3iNdahh4zCxIz80");'></div>
+<div class="flex flex-col">
+<span class="text-sm font-medium text-[#111813] dark:text-white">Oat Milk Barista Edition 1L</span>
+<div class="flex items-center gap-2 text-xs text-[#61896f]">
+<span>SKU: OM-100-BAR</span>
+<span class="w-1 h-1 rounded-full bg-gray-300"></span>
+<span>Stock: 45</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 align-middle text-right">
+<input class="w-full text-right bg-transparent border-b border-transparent hover:border-[#dbe6df] focus:border-primary focus:ring-0 text-sm font-medium p-1 transition-colors" type="text" value="3.20"/>
+</td>
+<td class="py-3 px-4 align-middle text-center">
+<span class="text-sm text-[#61896f]">60</span>
+</td>
+<td class="py-3 px-4 align-middle">
+<input class="w-full h-9 rounded border border-primary bg-white dark:bg-[#15231b] text-center text-sm font-bold text-[#111813] dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent shadow-sm" type="number" value="60"/>
+<div class="text-[10px] text-primary font-medium text-center mt-0.5">Matched</div>
+</td>
+<td class="py-3 px-4 align-middle text-right font-medium text-[#111813] dark:text-white">
+                                            $192.00
+                                        </td>
+<td class="py-3 px-4 align-middle text-center">
+<button class="text-[#61896f] hover:text-red-500 opacity-0 group-hover:opacity-100 transition-all p-1">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 (Partial Receipt) -->
+<tr class="group hover:bg-[#f9fafb] dark:hover:bg-[#233529] transition-colors">
+<td class="py-3 px-4 align-middle">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded bg-gray-100 dark:bg-gray-800 bg-center bg-cover flex-shrink-0" data-alt="Small product thumbnail of paper cups" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA1tDbFpXiwa1ZdG6OCNw1pxwogwoNetHsJYk6VIBPjrJ53PNjtt9ZYypG0xqr-NXvGx3iTrF_ujGVAtIrvotRr8reKovQvJLP9pk1Rxa3zR2QF5AsPuiyNEN-VK05fvrpRe9m9MubWOYMHXK3Xd-8oJQM04f_3pd_9A-Gr9C4zrOwU4LMP_f7cZ0mu1CiTXo5SXA-9lSM9HR43-wS1ykzywAUwlfAwLVWfsE7lEBzFtb8Dik7307NzXIuYm2Sa4QR8DTQt160CWnM");'></div>
+<div class="flex flex-col">
+<span class="text-sm font-medium text-[#111813] dark:text-white">Eco Paper Cups 12oz (Pack of 50)</span>
+<div class="flex items-center gap-2 text-xs text-[#61896f]">
+<span>SKU: PC-12-ECO</span>
+<span class="w-1 h-1 rounded-full bg-gray-300"></span>
+<span>Stock: 0</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 align-middle text-right">
+<input class="w-full text-right bg-transparent border-b border-transparent hover:border-[#dbe6df] focus:border-primary focus:ring-0 text-sm font-medium p-1 transition-colors" type="text" value="5.00"/>
+</td>
+<td class="py-3 px-4 align-middle text-center">
+<span class="text-sm text-[#61896f]">10</span>
+</td>
+<td class="py-3 px-4 align-middle">
+<input class="w-full h-9 rounded border border-orange-300 bg-orange-50 dark:bg-orange-900/10 text-center text-sm font-bold text-orange-700 dark:text-orange-400 focus:ring-2 focus:ring-orange-400 focus:border-transparent shadow-sm" type="number" value="5"/>
+<div class="text-[10px] text-orange-600 dark:text-orange-400 font-medium text-center mt-0.5">Partial</div>
+</td>
+<td class="py-3 px-4 align-middle text-right font-medium text-[#111813] dark:text-white">
+                                            $25.00
+                                        </td>
+<td class="py-3 px-4 align-middle text-center">
+<button class="text-[#61896f] hover:text-red-500 opacity-0 group-hover:opacity-100 transition-all p-1">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Summary & Actions -->
+<footer class="flex-shrink-0 bg-surface-light dark:bg-surface-dark border-t border-[#e5e7eb] dark:border-[#2a3c30] p-6 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] z-20">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-end md:items-center justify-between gap-6">
+<!-- Left: Notes -->
+<div class="w-full md:w-1/3">
+<label class="text-xs font-semibold text-[#61896f] uppercase tracking-wide block mb-1.5">Notes</label>
+<textarea class="w-full h-20 md:h-12 py-2 px-3 rounded-lg border border-[#dbe6df] dark:border-[#2a3c30] bg-[#f0f4f2] dark:bg-[#15231b] text-sm text-[#111813] dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent resize-none placeholder-[#61896f]" placeholder="Add notes about delivery condition..."></textarea>
+</div>
+<!-- Right: Totals & Buttons -->
+<div class="flex flex-col md:flex-row gap-8 items-end w-full md:w-auto">
+<!-- Totals -->
+<div class="flex gap-8 text-sm">
+<div class="flex flex-col gap-1 text-right">
+<span class="text-[#61896f]">Items Count</span>
+<span class="font-bold text-[#111813] dark:text-white text-lg">85</span>
+</div>
+<div class="flex flex-col gap-1 text-right">
+<span class="text-[#61896f]">Subtotal</span>
+<span class="font-medium text-[#111813] dark:text-white">$467.00</span>
+</div>
+<div class="flex flex-col gap-1 text-right">
+<span class="text-[#61896f]">Tax (10%)</span>
+<span class="font-medium text-[#111813] dark:text-white">$46.70</span>
+</div>
+<div class="flex flex-col gap-1 text-right">
+<span class="text-[#61896f] font-semibold">Total</span>
+<span class="font-bold text-[#111813] dark:text-white text-2xl tracking-tight">$513.70</span>
+</div>
+</div>
+<!-- Buttons -->
+<div class="flex items-center gap-3">
+<button class="h-12 px-6 rounded-lg bg-transparent text-[#61896f] hover:bg-[#f0f4f2] dark:hover:bg-[#233529] hover:text-[#111813] font-semibold text-sm transition-colors">
+                                Save Draft
+                            </button>
+<button class="h-12 px-8 rounded-lg bg-primary text-[#102216] font-bold text-sm shadow-md hover:bg-primary/90 hover:shadow-lg transition-all transform active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined">check_circle</span>
+                                Complete GRN
+                            </button>
+</div>
+</div>
+</div>
+</footer>
+</main>
+</div>
+</body></html>

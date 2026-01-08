@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Users Management - Retail POS</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "primary-hover": "#0fd14e",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                        "surface": "#ffffff",
+                        "subtle": "#f0f4f2",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom Scrollbar for clean look */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e5e7eb;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d1d5db;
+        }
+    </style>
+</head>
+<body class="bg-background-light text-[#111813] font-display antialiased overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- Sidebar -->
+<aside class="flex w-72 flex-col justify-between border-r border-[#e5e7eb] bg-surface h-full flex-shrink-0">
+<div class="flex flex-col h-full">
+<!-- Branding / Profile at top like requested example style -->
+<div class="p-6 pb-2">
+<div class="flex items-center gap-3 mb-8">
+<div class="bg-center bg-no-repeat bg-cover rounded-full h-10 w-10 border border-[#e5e7eb]" data-alt="Store logo showing an abstract geometric shape" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBBpPRq5g0fvoe-ZmkqobkaZof8D16yVc36ngbWO2NmRHWZL2MyyaU0rue7B6Y30ZF7abEsvRhrbL9MRqj-3oOzbB9lseDXQtawMD1hpm6RtbLQBpN6gr4RVRSBngiDxz5Xsi4MdybuWBO4wl8beQm9LcErShssh-dPHXT6ORzhAG_h4r-vMjc_ibQqQXASNWoizDU8NVhpOZpKscY9hyN6k6to_zj7PI8OUX109-F4LyYsnTuWFAhMJEPCNLEZxqQ2r5FkEb0icZI");'></div>
+<div class="flex flex-col">
+<h1 class="text-[#111813] text-base font-bold leading-tight">Downtown Store</h1>
+<p class="text-[#61896f] text-xs font-normal">Manager Role</p>
+</div>
+</div>
+</div>
+<!-- Nav Links -->
+<nav class="flex flex-col gap-2 px-4 flex-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#61896f] hover:bg-[#f0f4f2] hover:text-[#111813] transition-colors group" href="#">
+<span class="material-symbols-outlined text-[24px] group-hover:text-[#111813]">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#61896f] hover:bg-[#f0f4f2] hover:text-[#111813] transition-colors group" href="#">
+<span class="material-symbols-outlined text-[24px] group-hover:text-[#111813]">shopping_cart</span>
+<span class="text-sm font-medium">Sales</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#61896f] hover:bg-[#f0f4f2] hover:text-[#111813] transition-colors group" href="#">
+<span class="material-symbols-outlined text-[24px] group-hover:text-[#111813]">inventory_2</span>
+<span class="text-sm font-medium">Inventory</span>
+</a>
+<!-- Active State -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-[#111813]" href="#">
+<span class="material-symbols-outlined fill text-[24px] text-primary-hover">group</span>
+<span class="text-sm font-bold">Team Members</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#61896f] hover:bg-[#f0f4f2] hover:text-[#111813] transition-colors group" href="#">
+<span class="material-symbols-outlined text-[24px] group-hover:text-[#111813]">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<!-- Footer area of sidebar -->
+<div class="p-4 border-t border-[#e5e7eb]">
+<div class="flex items-center gap-3 px-3 py-2 text-[#61896f] hover:text-[#111813] cursor-pointer">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-medium">Log out</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex flex-col flex-1 h-full overflow-hidden bg-background-light relative">
+<!-- TopNavBar -->
+<header class="flex flex-shrink-0 items-center justify-between border-b border-[#e5e7eb] bg-surface px-8 py-4 h-16">
+<div class="flex items-center gap-4 text-[#111813]">
+<span class="bg-primary/20 p-1.5 rounded-lg text-primary-hover">
+<span class="material-symbols-outlined">point_of_sale</span>
+</span>
+<h2 class="text-[#111813] text-lg font-bold leading-tight tracking-[-0.015em]">Retail POS</h2>
+</div>
+<div class="flex items-center justify-end gap-4">
+<div class="flex gap-3">
+<div class="flex items-center justify-center rounded-lg h-9 px-3 bg-primary/10 text-[#0d9e3d] text-xs font-bold gap-2">
+<span class="w-2 h-2 rounded-full bg-[#0d9e3d]"></span>
+<span>Online</span>
+</div>
+<button class="flex items-center justify-center rounded-lg h-9 w-9 bg-subtle text-[#111813] hover:bg-[#e5e7eb] transition-colors">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-9 w-9 bg-subtle text-[#111813] hover:bg-[#e5e7eb] transition-colors">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+</button>
+</div>
+<div class="h-6 w-[1px] bg-[#e5e7eb]"></div>
+<div class="bg-center bg-no-repeat bg-cover rounded-full h-9 w-9 border border-[#e5e7eb] cursor-pointer" data-alt="User profile picture of a woman smiling" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB8H18ys-F7veXmOuRG3myP29cshOZK9zciWo9rsgqmvJaNlSH7Ux08d8V-SxPrQactOHrBJIpKEu0zg3cjOzQX19clCUkI37HPS1zBL96FKh1ZKttxDT0c0Qm5Ow6TPjJRmAFdwRQk_WRjr5mtMYY3iSlW4LVd2idPBwP4o7bYblLte1-w1VMd_HZvT40CUrfMPrKBMbWe50Z50MqrxuASRphnN3NqAC-Yp1pk4j2L_Bt4rSbjN24Nb1bdrwRmLiVhqXu2qvgwFI0");'></div>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-8">
+<div class="max-w-[1200px] mx-auto flex flex-col gap-6">
+<!-- Page Heading & Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div class="flex flex-col gap-1">
+<h1 class="text-[#111813] text-3xl font-black leading-tight tracking-[-0.033em]">Team Members</h1>
+<p class="text-[#61896f] text-base font-normal">Manage staff access, assign roles, and configure permissions.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-white border border-[#e5e7eb] text-[#111813] text-sm font-bold hover:bg-[#fcfdfc] transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px] mr-2">download</span>
+<span>Export List</span>
+</button>
+<button class="flex cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-primary text-[#111813] text-sm font-bold hover:bg-primary-hover transition-colors shadow-md shadow-primary/20">
+<span class="material-symbols-outlined text-[20px] mr-2">add</span>
+<span>Add User</span>
+</button>
+</div>
+</div>
+<!-- Filter & Search Bar -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-surface p-1 rounded-xl border border-[#e5e7eb] shadow-sm">
+<!-- Tabs -->
+<div class="flex p-1 gap-1 w-full sm:w-auto bg-subtle rounded-lg">
+<button class="flex-1 sm:flex-none px-4 py-1.5 rounded-md bg-white shadow-sm text-[#111813] text-sm font-bold">All Users</button>
+<button class="flex-1 sm:flex-none px-4 py-1.5 rounded-md text-[#61896f] hover:text-[#111813] text-sm font-medium">Admins</button>
+<button class="flex-1 sm:flex-none px-4 py-1.5 rounded-md text-[#61896f] hover:text-[#111813] text-sm font-medium">Cashiers</button>
+</div>
+<!-- Search -->
+<div class="w-full sm:max-w-md relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-[#61896f]">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2 border-none rounded-lg leading-5 bg-white text-[#111813] placeholder-[#61896f] focus:outline-none focus:ring-0 sm:text-sm" placeholder="Search by name, ID or email..." type="text"/>
+</div>
+</div>
+<!-- Users Table -->
+<div class="bg-surface rounded-xl border border-[#e5e7eb] shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="min-w-full divide-y divide-[#e5e7eb]">
+<thead class="bg-[#f9faf9]">
+<tr>
+<th class="px-6 py-4 text-left text-xs font-semibold text-[#61896f] uppercase tracking-wider" scope="col">User</th>
+<th class="px-6 py-4 text-left text-xs font-semibold text-[#61896f] uppercase tracking-wider" scope="col">Role</th>
+<th class="px-6 py-4 text-left text-xs font-semibold text-[#61896f] uppercase tracking-wider" scope="col">Employee ID</th>
+<th class="px-6 py-4 text-left text-xs font-semibold text-[#61896f] uppercase tracking-wider" scope="col">Status</th>
+<th class="px-6 py-4 text-left text-xs font-semibold text-[#61896f] uppercase tracking-wider" scope="col">Permissions</th>
+<th class="relative px-6 py-4" scope="col">
+<span class="sr-only">Actions</span>
+</th>
+</tr>
+</thead>
+<tbody class="bg-white divide-y divide-[#e5e7eb]">
+<!-- Row 1 -->
+<tr class="group hover:bg-[#fcfdfc] transition-colors">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center">
+<div class="flex-shrink-0 h-10 w-10">
+<div class="h-10 w-10 rounded-full bg-cover bg-center border border-[#e5e7eb]" data-alt="Portrait of a male employee wearing glasses" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAUdbexOG6Fk7YAVBVNmEce19ZPpDdUij6NTXoDSUeo7GlmYNgk1hGSNAkEujaZZwJdqGYCSuGxx14tDQLVNwT0ymkc80tto-0Znp28HqZKxjAMCuS1ZxTuBNReUOHhiDdPYKnJUnKV7Uqd-h5v0opww3yVFkT3VO1hgIlbL2v8W3PSub2s5t35gGAW2wJk7GhYmY6sLcMz1f90HyWADkxzoN4u1c_bsZ6QDVUq5COyXXwNRhZbQhm5fnyq3q6fnvpLuOuh0-5ukmI");'></div>
+</div>
+<div class="ml-4">
+<div class="text-sm font-bold text-[#111813]">Robert Fox</div>
+<div class="text-xs text-[#61896f]">robert.f@store.com</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="px-3 py-1 inline-flex text-xs leading-5 font-bold rounded-full bg-primary/20 text-[#0f5c28]">
+                                                Admin
+                                            </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-[#111813] font-mono">
+                                            #EMP-001
+                                        </td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-[#13ec5b]"></span>
+<span class="text-sm text-[#111813]">Active</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-[#61896f]">
+                                            Full Access
+                                        </td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+<button class="text-[#61896f] hover:text-[#111813] p-2 rounded-full hover:bg-[#f0f4f2] transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-[#fcfdfc] transition-colors">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center">
+<div class="flex-shrink-0 h-10 w-10">
+<div class="h-10 w-10 rounded-full bg-cover bg-center border border-[#e5e7eb]" data-alt="Portrait of a female employee with dark hair" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCoyXsgg5YBfSPbKEZA-rR5aBqC-yHWcDGb1_LAnwnsl72FEm9eT4Xmo92ej6s1H287XTY8uQRFwjaWePG1U_QGG_AWQYvmcOr1-xWJqxD6zZ9eklxK4EKGkER_72UpNt1HSLnRy3rMJPi99t8vcybscniZSW8VfnRQwAHgRTLweMjmxNJ4ooJPk_782LgHIopffRxREQbwnbe2aNUoTkOBnqGvdUu8-tKQW5Is1U24gY6pwM1DQ_flvoescbSQnfEECQGYzxX3BQM");'></div>
+</div>
+<div class="ml-4">
+<div class="text-sm font-bold text-[#111813]">Cody Fisher</div>
+<div class="text-xs text-[#61896f]">cody.f@store.com</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="px-3 py-1 inline-flex text-xs leading-5 font-bold rounded-full bg-[#f0f4f2] text-[#111813] border border-[#e5e7eb]">
+                                                Cashier
+                                            </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-[#111813] font-mono">
+                                            #EMP-024
+                                        </td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-[#e5e7eb]"></span>
+<span class="text-sm text-[#61896f]">Offline</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-[#61896f]">
+                                            Restricted (Sales only)
+                                        </td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+<button class="text-[#61896f] hover:text-[#111813] p-2 rounded-full hover:bg-[#f0f4f2] transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="group hover:bg-[#fcfdfc] transition-colors">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center">
+<div class="flex-shrink-0 h-10 w-10 flex items-center justify-center bg-[#13ec5b] rounded-full text-[#111813] font-bold text-sm">
+                                                    EW
+                                                </div>
+<div class="ml-4">
+<div class="text-sm font-bold text-[#111813]">Esther Howard</div>
+<div class="text-xs text-[#61896f]">esther.h@store.com</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="px-3 py-1 inline-flex text-xs leading-5 font-bold rounded-full bg-[#f0f4f2] text-[#111813] border border-[#e5e7eb]">
+                                                Cashier
+                                            </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-[#111813] font-mono">
+                                            #EMP-032
+                                        </td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-[#13ec5b]"></span>
+<span class="text-sm text-[#111813]">Active</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-[#61896f]">
+                                            Restricted (Sales + Returns)
+                                        </td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+<button class="text-[#61896f] hover:text-[#111813] p-2 rounded-full hover:bg-[#f0f4f2] transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="group hover:bg-[#fcfdfc] transition-colors">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center">
+<div class="flex-shrink-0 h-10 w-10">
+<div class="h-10 w-10 rounded-full bg-cover bg-center border border-[#e5e7eb]" data-alt="Portrait of a young male employee" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCd1RxvOrNqogNznNB58OajR1pLmDnbZH7NIsBT06_RUvuNRikpj_PEVyE0c9BT4Za9aZ9ZJ3bDSdBpIbUxSiG-sM4xWa80bvVa7YFbeO-6Jn__MNnhudkyWLjmOMCz-F37YmQRHUSJ-fTm2NGqKpS9SIprj4-OSkhtl4ENT2I2EoV9wzCGl6ZbbD4df5alXuXivAHSk9GFX2H6poI6F2Gu2ltREZlEBvXIvIXHlFtYl4v0kWrnHYu8M3ysCkoYs6SpZDQ_NlMPUe0");'></div>
+</div>
+<div class="ml-4">
+<div class="text-sm font-bold text-[#111813]">Guy Hawkins</div>
+<div class="text-xs text-[#61896f]">guy.h@store.com</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="px-3 py-1 inline-flex text-xs leading-5 font-bold rounded-full bg-[#f0f4f2] text-[#111813] border border-[#e5e7eb]">
+                                                Inventory Mgr
+                                            </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-[#111813] font-mono">
+                                            #EMP-015
+                                        </td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-[#e5e7eb]"></span>
+<span class="text-sm text-[#61896f]">Offline</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-[#61896f]">
+                                            Stock Mgmt Only
+                                        </td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+<button class="text-[#61896f] hover:text-[#111813] p-2 rounded-full hover:bg-[#f0f4f2] transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-between border-t border-[#e5e7eb] px-6 py-4">
+<div class="flex items-center gap-2 text-sm text-[#61896f]">
+<span>Showing</span>
+<span class="font-bold text-[#111813]">1</span>
+<span>to</span>
+<span class="font-bold text-[#111813]">4</span>
+<span>of</span>
+<span class="font-bold text-[#111813]">12</span>
+<span>users</span>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg px-3 py-1.5 border border-[#e5e7eb] bg-white text-[#61896f] text-sm font-medium disabled:opacity-50" disabled="">
+                                    Previous
+                                </button>
+<button class="flex items-center justify-center rounded-lg px-3 py-1.5 border border-[#e5e7eb] bg-white text-[#111813] hover:bg-[#f0f4f2] text-sm font-medium">
+                                    Next
+                                </button>
+</div>
+</div>
+</div>
+<!-- Quick Permissions Insight / Info Card -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="rounded-xl bg-[#e3fced] border border-[#bbf7d0] p-6 flex items-start gap-4">
+<div class="bg-primary/20 p-2 rounded-lg text-[#0f5c28]">
+<span class="material-symbols-outlined">shield_person</span>
+</div>
+<div>
+<h3 class="text-[#111813] font-bold text-sm mb-1">Admin Security Policy</h3>
+<p class="text-[#0f5c28] text-sm">Admins have full access to financial reports and can override transactions. Only assign this role to trusted managers.</p>
+</div>
+</div>
+<div class="rounded-xl bg-surface border border-[#e5e7eb] p-6 flex items-center justify-between">
+<div class="flex items-start gap-4">
+<div class="bg-[#f0f4f2] p-2 rounded-lg text-[#111813]">
+<span class="material-symbols-outlined">fingerprint</span>
+</div>
+<div>
+<h3 class="text-[#111813] font-bold text-sm mb-1">Biometric Login</h3>
+<p class="text-[#61896f] text-sm">Enable fingerprint login for faster cashier access?</p>
+</div>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer border-primary/40 checked:right-0 right-6 checked:border-primary" id="toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-primary/40 cursor-pointer" for="toggle"></label>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

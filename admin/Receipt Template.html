@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Receipt Settings - Retail POS</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "primary-dark": "#0fb345",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a2c20",
+                        "border-light": "#dbe6df",
+                        "border-dark": "#2a4230",
+                        "text-main": "#111813",
+                        "text-secondary": "#61896f",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["Space Mono", "monospace"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom styles for receipt zig-zag */
+        .receipt-jagged-edge {
+            background: 
+                linear-gradient(-45deg, transparent 8px, white 8px), 
+                linear-gradient(45deg, transparent 8px, white 8px);
+            background-repeat: repeat-x;
+            background-size: 16px 16px;
+            height: 16px;
+            width: 100%;
+        }
+        
+        /* Custom Scrollbar for cleaner look */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main dark:text-white font-display overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- SideNavBar -->
+<div class="hidden lg:flex w-64 flex-col bg-surface-light dark:bg-surface-dark border-r border-border-light dark:border-border-dark h-full shrink-0">
+<div class="p-6 flex flex-col h-full justify-between">
+<div class="flex flex-col gap-8">
+<!-- Brand -->
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 shrink-0" data-alt="Abstract green geometric logo shape" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAqG1NDOc-fTzzhUDuqpgkyW-ORiNv295txeI48BkLPDJOHvHpTdRAxliQl4S7gdYfrbk7CMnHXK_r57Y3HhF-9dr3f9yTGFS_7rFpt_xyNF4aug5vMlH2oyi30YHyoKMqdQvuKapPSbZ9E53MHU5auHUwWsJKMjxGNa6l_mQKUfpVm2Wr6dgxxqtq9u88xRvZQEh-W3ULSwlQN5fVnjOi5aBoGeIdBm0vxNGDWdRifObuN_DFLFj2uUQkbx12Z0iRD0Eb7osFDWMI");'></div>
+<div class="flex flex-col">
+<h1 class="text-text-main dark:text-white text-base font-bold leading-normal">Retail POS</h1>
+<p class="text-text-secondary text-xs font-normal">v2.4.0</p>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-main dark:text-gray-200 hover:bg-background-light dark:hover:bg-background-dark transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-main dark:text-gray-200 hover:bg-background-light dark:hover:bg-background-dark transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">inventory_2</span>
+<span class="text-sm font-medium">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-main dark:text-gray-200 hover:bg-background-light dark:hover:bg-background-dark transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">bar_chart</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-main dark:text-gray-200 hover:bg-background-light dark:hover:bg-background-dark transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">group</span>
+<span class="text-sm font-medium">Customers</span>
+</a>
+<!-- Active State -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary-dark dark:text-primary font-semibold" href="#">
+<span class="material-symbols-outlined text-xl fill-1">settings</span>
+<span class="text-sm">Settings</span>
+</a>
+</nav>
+</div>
+<!-- User Profile -->
+<div class="flex items-center gap-3 px-3 py-2">
+<div class="bg-gray-200 dark:bg-gray-700 rounded-full size-8 flex items-center justify-center text-xs font-bold">JD</div>
+<div class="flex flex-col">
+<p class="text-sm font-medium">John Doe</p>
+<p class="text-xs text-text-secondary">Manager</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content Area -->
+<div class="flex flex-col flex-1 h-full overflow-hidden">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between border-b border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark px-6 py-4 shrink-0">
+<div class="flex items-center gap-4">
+<button class="lg:hidden text-text-main dark:text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="flex items-center gap-2 text-text-secondary text-sm">
+<span class="material-symbols-outlined text-lg">settings</span>
+<span>Settings</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="font-semibold text-text-main dark:text-white">Receipt Template</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-background-light dark:hover:bg-background-dark text-text-secondary">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="p-2 rounded-full hover:bg-background-light dark:hover:bg-background-dark text-text-secondary">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Content -->
+<main class="flex-1 overflow-y-auto p-6 md:p-8 lg:p-10 scroll-smooth">
+<div class="mx-auto max-w-7xl h-full flex flex-col">
+<!-- Page Header -->
+<div class="flex flex-wrap justify-between items-start gap-4 mb-8">
+<div>
+<h2 class="text-2xl md:text-3xl font-bold text-text-main dark:text-white tracking-tight">Receipt Template</h2>
+<p class="text-text-secondary mt-1">Customize layout, branding, and details for your printed customer receipts.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition">Discard</button>
+<button class="px-5 py-2 bg-primary hover:bg-primary-dark text-text-main font-bold rounded-lg text-sm transition shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">check</span>
+                                Save Changes
+                            </button>
+</div>
+</div>
+<!-- Layout: Settings Panel + Preview -->
+<div class="flex flex-col lg:flex-row gap-8 items-start h-full">
+<!-- LEFT PANEL: Settings Controls -->
+<div class="w-full lg:w-1/2 xl:w-5/12 flex flex-col gap-4">
+<!-- Accordion: Branding -->
+<details class="group bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-xl overflow-hidden shadow-sm" open="">
+<summary class="flex cursor-pointer items-center justify-between gap-4 p-5 select-none hover:bg-background-light dark:hover:bg-surface-dark/50 transition">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-lg">
+<span class="material-symbols-outlined">branding_watermark</span>
+</div>
+<p class="text-text-main dark:text-white font-semibold">Branding &amp; Logo</p>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-5 pb-6 pt-2 flex flex-col gap-6 border-t border-border-light dark:border-border-dark">
+<!-- Logo Upload -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-medium text-text-main dark:text-white">Store Logo</label>
+<div class="flex items-start gap-4">
+<div class="size-20 bg-gray-100 dark:bg-gray-800 rounded-lg border border-dashed border-gray-300 dark:border-gray-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-gray-400">image</span>
+</div>
+<div class="flex flex-col gap-2 flex-1">
+<div class="flex gap-2">
+<button class="text-xs px-3 py-1.5 bg-white dark:bg-surface-dark border border-gray-300 dark:border-gray-600 rounded shadow-sm font-medium">Upload New</button>
+<button class="text-xs px-3 py-1.5 text-red-500 hover:text-red-600 font-medium">Remove</button>
+</div>
+<p class="text-xs text-text-secondary">Recommended size: 300x150px. JPG or PNG.</p>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-sm font-medium text-text-main dark:text-white">Show Logo on Receipt</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</details>
+<!-- Accordion: Header Details -->
+<details class="group bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-xl overflow-hidden shadow-sm">
+<summary class="flex cursor-pointer items-center justify-between gap-4 p-5 select-none hover:bg-background-light dark:hover:bg-surface-dark/50 transition">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-orange-50 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 rounded-lg">
+<span class="material-symbols-outlined">storefront</span>
+</div>
+<p class="text-text-main dark:text-white font-semibold">Store Information</p>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-5 pb-6 pt-2 flex flex-col gap-4 border-t border-border-light dark:border-border-dark">
+<div>
+<label class="block text-sm font-medium text-text-main dark:text-white mb-1.5">Store Name</label>
+<input class="w-full rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm focus:border-primary focus:ring-primary" type="text" value="Urban Outfitters - Downtown"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-text-main dark:text-white mb-1.5">Header Address / Info</label>
+<textarea class="w-full rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm focus:border-primary focus:ring-primary" rows="3">123 Market Street, Suite 400
+San Francisco, CA 94103
+(415) 555-0123</textarea>
+</div>
+</div>
+</details>
+<!-- Accordion: Transaction Details -->
+<details class="group bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-xl overflow-hidden shadow-sm">
+<summary class="flex cursor-pointer items-center justify-between gap-4 p-5 select-none hover:bg-background-light dark:hover:bg-surface-dark/50 transition">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 rounded-lg">
+<span class="material-symbols-outlined">receipt_long</span>
+</div>
+<p class="text-text-main dark:text-white font-semibold">Transaction Details</p>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-5 pb-6 pt-2 flex flex-col gap-4 border-t border-border-light dark:border-border-dark">
+<div class="flex items-center justify-between py-1">
+<div>
+<p class="text-sm font-medium text-text-main dark:text-white">Show Order Number</p>
+<p class="text-xs text-text-secondary">Unique ID for tracking</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between py-1 border-t border-dashed border-gray-200 dark:border-gray-700 pt-3">
+<div>
+<p class="text-sm font-medium text-text-main dark:text-white">Show Cashier Name</p>
+<p class="text-xs text-text-secondary">Staff who processed the sale</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between py-1 border-t border-dashed border-gray-200 dark:border-gray-700 pt-3">
+<div>
+<p class="text-sm font-medium text-text-main dark:text-white">Show Customer Info</p>
+<p class="text-xs text-text-secondary">Name &amp; Loyalty points if attached</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</details>
+<!-- Accordion: Footer & Policy -->
+<details class="group bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-xl overflow-hidden shadow-sm" open="">
+<summary class="flex cursor-pointer items-center justify-between gap-4 p-5 select-none hover:bg-background-light dark:hover:bg-surface-dark/50 transition">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-lg">
+<span class="material-symbols-outlined">info</span>
+</div>
+<p class="text-text-main dark:text-white font-semibold">Footer &amp; Policy</p>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-5 pb-6 pt-2 flex flex-col gap-4 border-t border-border-light dark:border-border-dark">
+<div>
+<label class="block text-sm font-medium text-text-main dark:text-white mb-1.5">Return Policy</label>
+<textarea class="w-full rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm focus:border-primary focus:ring-primary" rows="4">Returns accepted within 30 days with original receipt. Clearance items are final sale.</textarea>
+</div>
+<div>
+<label class="block text-sm font-medium text-text-main dark:text-white mb-1.5">Social Media / Website</label>
+<input class="w-full rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm focus:border-primary focus:ring-primary" type="text" value="www.urbanoutfitters.com"/>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="text-sm font-medium text-text-main dark:text-white">Show Barcode at Bottom</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</details>
+</div>
+<!-- RIGHT PANEL: Live Preview -->
+<div class="w-full lg:w-1/2 xl:w-7/12 sticky top-0">
+<div class="flex items-center justify-between mb-4 px-1">
+<h3 class="text-sm font-bold text-text-secondary uppercase tracking-wider">Live Preview</h3>
+<div class="flex items-center gap-2">
+<span class="text-xs text-text-secondary">Paper Size:</span>
+<select class="text-xs py-1 pl-2 pr-8 rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-surface-dark">
+<option>80mm (Standard)</option>
+<option>58mm (Narrow)</option>
+</select>
+</div>
+</div>
+<!-- The Receipt Wrapper -->
+<div class="flex justify-center bg-gray-200 dark:bg-gray-800/50 rounded-2xl p-8 lg:p-12 shadow-inner min-h-[600px]">
+<!-- The Paper Receipt -->
+<div class="relative w-[340px] bg-white shadow-xl flex flex-col animate-fade-in text-gray-900 font-mono text-[13px] leading-tight">
+<!-- Receipt Content -->
+<div class="p-6 flex flex-col gap-4 pb-12">
+<!-- Header Section -->
+<div class="text-center flex flex-col items-center gap-2 mb-2">
+<!-- Logo Placeholder -->
+<div class="size-12 bg-black rounded-full mb-1 flex items-center justify-center text-white font-sans font-bold text-xl">
+                                                U
+                                            </div>
+<h2 class="font-bold text-lg uppercase tracking-wide">Urban Outfitters</h2>
+<p class="text-gray-500 text-xs">Downtown Branch</p>
+<p class="text-gray-500 text-xs">123 Market Street, CA</p>
+<p class="text-gray-500 text-xs">(415) 555-0123</p>
+</div>
+<!-- Meta Data -->
+<div class="flex flex-col gap-1 text-xs border-b border-dashed border-gray-300 pb-3 mb-1">
+<div class="flex justify-between">
+<span>Date: 10/24/2023</span>
+<span>Time: 14:30</span>
+</div>
+<div class="flex justify-between">
+<span>Order #: 100249</span>
+<span>Reg: 02</span>
+</div>
+<div class="flex justify-between">
+<span>Cashier: Sarah M.</span>
+</div>
+</div>
+<!-- Line Items -->
+<div class="flex flex-col gap-3">
+<!-- Item 1 -->
+<div class="flex flex-col">
+<div class="flex justify-between font-bold">
+<span>Vintage Tee (M)</span>
+<span>$24.00</span>
+</div>
+<div class="text-xs text-gray-500">SKU: 88492011</div>
+</div>
+<!-- Item 2 -->
+<div class="flex flex-col">
+<div class="flex justify-between font-bold">
+<span>Denim Jacket (L)</span>
+<span>$85.00</span>
+</div>
+<div class="text-xs text-gray-500">SKU: 88492234</div>
+</div>
+<!-- Item 3 -->
+<div class="flex flex-col">
+<div class="flex justify-between font-bold">
+<span>Socks 3-Pack</span>
+<span>$12.00</span>
+</div>
+<div class="text-xs text-gray-500">SKU: 88492001</div>
+</div>
+</div>
+<!-- Totals -->
+<div class="flex flex-col gap-1 border-t border-dashed border-gray-300 pt-3 mt-1">
+<div class="flex justify-between">
+<span>Subtotal</span>
+<span>$121.00</span>
+</div>
+<div class="flex justify-between">
+<span>Tax (8.5%)</span>
+<span>$10.29</span>
+</div>
+<div class="flex justify-between font-bold text-lg mt-2 pt-2 border-t border-gray-900">
+<span>TOTAL</span>
+<span>$131.29</span>
+</div>
+</div>
+<!-- Payment Info -->
+<div class="flex flex-col gap-1 text-xs mt-2">
+<div class="flex justify-between">
+<span>Visa **** 4242</span>
+<span>$131.29</span>
+</div>
+<div class="flex justify-between">
+<span>Auth Code</span>
+<span>092841</span>
+</div>
+</div>
+<!-- Footer -->
+<div class="text-center flex flex-col gap-3 mt-4 pt-4 border-t border-dashed border-gray-300">
+<p class="uppercase font-bold text-sm">Thank You!</p>
+<p class="text-xs text-gray-500 px-4">Returns accepted within 30 days with original receipt. Clearance items are final sale.</p>
+<p class="text-xs font-bold mt-1">www.urbanoutfitters.com</p>
+<!-- Barcode Simulation -->
+<div class="h-12 w-4/5 mx-auto bg-gray-900 mt-2" style="mask-image: linear-gradient(to right, black 2px, transparent 2px, black 6px, transparent 6px, black 8px, transparent 8px, black 12px, transparent 12px); -webkit-mask-image: repeating-linear-gradient(90deg, black, black 2px, transparent 2px, transparent 4px);">
+</div>
+<span class="text-[10px] tracking-[0.2em] mt-1">100249-2023</span>
+</div>
+</div>
+<!-- Zig Zag Bottom -->
+<div class="absolute -bottom-4 left-0 w-full h-4 receipt-jagged-edge drop-shadow-sm z-10" style="transform: rotate(180deg); margin-bottom: -1px;"></div>
+</div>
+</div>
+<p class="text-center text-xs text-text-secondary mt-3">Preview updates automatically</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

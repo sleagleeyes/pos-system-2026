@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sales List (All Invoices)</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1c2e22",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for table if needed */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111813] dark:text-white h-screen overflow-hidden flex">
+<!-- SideNavBar -->
+<aside class="w-64 bg-surface-light dark:bg-surface-dark border-r border-[#f0f4f2] dark:border-[#2a3c30] flex flex-col justify-between h-full flex-shrink-0 z-20">
+<div class="flex flex-col gap-4 p-4">
+<div class="flex gap-3 items-center mb-4">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10" data-alt="Retail store logo abstract geometric shape" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC9CWakxG1KJvhGaO6Acl23JTY5KTXm3jSNG4LEudBO3EW-5xxy2O3MrKun7O6PK01LNgJiFWQ3hNCWVL4dpfotvQRICxULRZvjW9AaBdnFz7FhN55MJoBohPaNPlmVSZl_cGiVIbqgTi_egBqD0ch9FrSd6KGU4zEaI9dbnhKZ8atsk33FcLLBy5yvE8tWSAQ9JST8gu30eFu-xUb5D7FOzDoyxL4R-yYgQfwUQQZP6CsXYYMQAp7B-Rnh-w92bBohcLD_lS1ANUo");'></div>
+<div class="flex flex-col">
+<h1 class="text-[#111813] dark:text-white text-base font-bold leading-normal">Retail POS</h1>
+<p class="text-[#61896f] dark:text-[#8baea0] text-sm font-normal leading-normal">Downtown Branch</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-[#f0f4f2] dark:hover:bg-[#2a3c30] text-[#111813] dark:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[#111813] dark:text-white">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-[#111813] dark:text-white" href="#">
+<span class="material-symbols-outlined icon-fill text-[#102216] dark:text-white">shopping_cart</span>
+<p class="text-sm font-bold leading-normal">Sales</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-[#f0f4f2] dark:hover:bg-[#2a3c30] text-[#111813] dark:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[#111813] dark:text-white">inventory_2</span>
+<p class="text-sm font-medium leading-normal">Inventory</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-[#f0f4f2] dark:hover:bg-[#2a3c30] text-[#111813] dark:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[#111813] dark:text-white">group</span>
+<p class="text-sm font-medium leading-normal">Customers</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-[#f0f4f2] dark:hover:bg-[#2a3c30] text-[#111813] dark:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[#111813] dark:text-white">bar_chart</span>
+<p class="text-sm font-medium leading-normal">Reports</p>
+</a>
+</nav>
+</div>
+<div class="p-4 border-t border-[#f0f4f2] dark:border-[#2a3c30]">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-[#f0f4f2] dark:hover:bg-[#2a3c30] text-[#111813] dark:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[#111813] dark:text-white">logout</span>
+<p class="text-sm font-medium leading-normal">Logout</p>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-full relative overflow-hidden">
+<!-- TopNavBar -->
+<header class="flex-shrink-0 flex items-center justify-between whitespace-nowrap border-b border-solid border-[#f0f4f2] dark:border-[#2a3c30] px-8 py-3 bg-surface-light dark:bg-surface-dark">
+<div class="flex items-center gap-4 text-[#111813] dark:text-white">
+<div class="size-6 text-primary">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-[#111813] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Sales History</h2>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg size-10 bg-[#f0f4f2] dark:bg-[#2a3c30] text-[#111813] dark:text-white hover:bg-[#e0e8e4] dark:hover:bg-[#3a4f40] transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-lg size-10 bg-[#f0f4f2] dark:bg-[#2a3c30] text-[#111813] dark:text-white hover:bg-[#e0e8e4] dark:hover:bg-[#3a4f40] transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-[#f0f4f2] dark:bg-[#2a3c30]"></div>
+<div class="flex items-center gap-3">
+<div class="flex flex-col items-end">
+<span class="text-sm font-bold text-[#111813] dark:text-white">Alex Morgan</span>
+<span class="text-xs text-[#61896f]">Store Manager</span>
+</div>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 border-2 border-primary" data-alt="Portrait of store manager" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDeeAF_SycMdci7CQbGctf89CbdjcRA82kVntjybpf9idAJ2h_EuJ0gr3a9yPd_izQ9rPEIu8-IoRxTi_ZIl9t6lN8WgLNFv0H2o75rC93HCCnfVmfwGnnpSXGdkZ47Y1fR0aCp7eaAeYr3LexRwmBiLnSAQwvNV9F8j4de5xKmSFKk1TVkmwJB85L6_T0DMtmTM3mHHwYZ_BORpv9_Mcy_jtn7nXYepe4nOkpLbJ3946TK8V_nDHNb_HEuJkEytpT3bRjO1WgNrA0");'></div>
+</div>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark">
+<div class="max-w-[1400px] mx-auto p-8 flex flex-col gap-6">
+<!-- Page Heading & Actions -->
+<div class="flex flex-wrap justify-between items-end gap-4">
+<div class="flex flex-col gap-1">
+<h1 class="text-[#111813] dark:text-white text-3xl font-black leading-tight tracking-[-0.033em]">All Invoices</h1>
+<p class="text-[#61896f] dark:text-[#8baea0] text-base font-normal">Manage and view all transaction history across all branches.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center gap-2 rounded-lg h-10 px-4 bg-white dark:bg-[#1c2e22] border border-[#dbe6df] dark:border-[#2a3c30] text-[#111813] dark:text-white text-sm font-bold shadow-sm hover:bg-gray-50 dark:hover:bg-[#2a3c30] transition-colors">
+<span class="material-symbols-outlined text-[20px]">file_download</span>
+<span>Export CSV</span>
+</button>
+<button class="flex items-center justify-center gap-2 rounded-lg h-10 px-6 bg-primary text-[#102216] text-sm font-bold shadow-md hover:brightness-105 transition-all">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>New Sale</span>
+</button>
+</div>
+</div>
+<!-- Stats Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-surface-light dark:bg-surface-dark border border-[#dbe6df] dark:border-[#2a3c30] shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-[#61896f] dark:text-[#8baea0] text-sm font-medium uppercase tracking-wider">Total Sales</p>
+<span class="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs px-2 py-1 rounded-full font-bold">+12.5%</span>
+</div>
+<p class="text-[#111813] dark:text-white text-3xl font-bold leading-tight mt-1">$45,200.00</p>
+<p class="text-[#61896f] dark:text-[#8baea0] text-sm mt-2">vs. last 30 days</p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-surface-light dark:bg-surface-dark border border-[#dbe6df] dark:border-[#2a3c30] shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-[#61896f] dark:text-[#8baea0] text-sm font-medium uppercase tracking-wider">Refunds</p>
+<span class="bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 text-xs px-2 py-1 rounded-full font-bold">+2.1%</span>
+</div>
+<p class="text-[#111813] dark:text-white text-3xl font-bold leading-tight mt-1">$1,200.00</p>
+<p class="text-[#61896f] dark:text-[#8baea0] text-sm mt-2">vs. last 30 days</p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-surface-light dark:bg-surface-dark border border-[#dbe6df] dark:border-[#2a3c30] shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-[#61896f] dark:text-[#8baea0] text-sm font-medium uppercase tracking-wider">Net Revenue</p>
+<span class="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs px-2 py-1 rounded-full font-bold">+10.4%</span>
+</div>
+<p class="text-[#111813] dark:text-white text-3xl font-bold leading-tight mt-1">$44,000.00</p>
+<p class="text-[#61896f] dark:text-[#8baea0] text-sm mt-2">vs. last 30 days</p>
+</div>
+</div>
+<!-- Filters & Search Bar -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl border border-[#dbe6df] dark:border-[#2a3c30] p-4 shadow-sm">
+<div class="flex flex-col md:flex-row gap-4">
+<!-- Search -->
+<div class="flex-1 relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-[#61896f]">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2.5 border-none rounded-lg bg-[#f0f4f2] dark:bg-[#102216] text-[#111813] dark:text-white placeholder-[#61896f] focus:ring-2 focus:ring-primary sm:text-sm" placeholder="Search by Invoice ID, Customer Name..." type="text"/>
+</div>
+<!-- Filter Group -->
+<div class="flex flex-wrap gap-3">
+<!-- Date Range -->
+<div class="relative min-w-[160px]">
+<select class="block w-full pl-3 pr-10 py-2.5 text-sm border-none rounded-lg bg-[#f0f4f2] dark:bg-[#102216] text-[#111813] dark:text-white focus:ring-2 focus:ring-primary appearance-none cursor-pointer">
+<option>Last 30 Days</option>
+<option>This Week</option>
+<option>Yesterday</option>
+<option>Custom Range</option>
+</select>
+<div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
+<span class="material-symbols-outlined text-[#61896f] text-[20px]">calendar_today</span>
+</div>
+</div>
+<!-- Branch -->
+<div class="relative min-w-[160px]">
+<select class="block w-full pl-3 pr-10 py-2.5 text-sm border-none rounded-lg bg-[#f0f4f2] dark:bg-[#102216] text-[#111813] dark:text-white focus:ring-2 focus:ring-primary appearance-none cursor-pointer">
+<option>All Branches</option>
+<option>Downtown</option>
+<option>Uptown Mall</option>
+<option>Airport Kiosk</option>
+</select>
+<div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
+<span class="material-symbols-outlined text-[#61896f] text-[20px]">store</span>
+</div>
+</div>
+<!-- Status -->
+<div class="relative min-w-[140px]">
+<select class="block w-full pl-3 pr-10 py-2.5 text-sm border-none rounded-lg bg-[#f0f4f2] dark:bg-[#102216] text-[#111813] dark:text-white focus:ring-2 focus:ring-primary appearance-none cursor-pointer">
+<option>All Status</option>
+<option>Paid</option>
+<option>Refunded</option>
+<option>Pending</option>
+</select>
+<div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
+<span class="material-symbols-outlined text-[#61896f] text-[20px]">filter_list</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Data Table -->
+<div class="bg-surface-light dark:bg-surface-dark border border-[#dbe6df] dark:border-[#2a3c30] rounded-xl overflow-hidden flex flex-col shadow-sm">
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-[#f8faf9] dark:bg-[#15281e] border-b border-[#e5e7eb] dark:border-[#2a3c30]">
+<th class="py-4 px-6 text-xs font-bold uppercase tracking-wider text-[#61896f]">Invoice ID</th>
+<th class="py-4 px-6 text-xs font-bold uppercase tracking-wider text-[#61896f]">Date &amp; Time</th>
+<th class="py-4 px-6 text-xs font-bold uppercase tracking-wider text-[#61896f]">Customer</th>
+<th class="py-4 px-6 text-xs font-bold uppercase tracking-wider text-[#61896f]">Branch</th>
+<th class="py-4 px-6 text-xs font-bold uppercase tracking-wider text-[#61896f] text-right">Amount</th>
+<th class="py-4 px-6 text-xs font-bold uppercase tracking-wider text-[#61896f] text-center">Status</th>
+<th class="py-4 px-6 text-xs font-bold uppercase tracking-wider text-[#61896f] text-center">Sync</th>
+<th class="py-4 px-6 text-xs font-bold uppercase tracking-wider text-[#61896f] text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#f0f4f2] dark:divide-[#2a3c30]">
+<!-- Row 1 -->
+<tr class="hover:bg-[#f0f4f2] dark:hover:bg-[#1c2e22] transition-colors group">
+<td class="py-4 px-6 text-sm font-medium text-[#111813] dark:text-white">
+<span class="font-mono">#INV-2023-001</span>
+</td>
+<td class="py-4 px-6 text-sm text-[#111813] dark:text-white">
+                                        Oct 24, 2023 <span class="text-[#61896f] text-xs ml-1">10:42 AM</span>
+</td>
+<td class="py-4 px-6 text-sm text-[#111813] dark:text-white">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 text-xs font-bold">JD</div>
+                                            John Doe
+                                        </div>
+</td>
+<td class="py-4 px-6 text-sm text-[#111813] dark:text-white">Downtown</td>
+<td class="py-4 px-6 text-sm font-bold text-[#111813] dark:text-white text-right">$120.50</td>
+<td class="py-4 px-6 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
+                                            Paid
+                                        </span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="material-symbols-outlined text-[#61896f] text-[18px]" title="Synced to Cloud">cloud_done</span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-[#61896f] hover:text-[#111813] dark:hover:text-white" title="View Details">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+<button class="text-[#61896f] hover:text-[#111813] dark:hover:text-white" title="Print Receipt">
+<span class="material-symbols-outlined text-[20px]">print</span>
+</button>
+<button class="text-[#61896f] hover:text-red-600" title="Refund">
+<span class="material-symbols-outlined text-[20px]">undo</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-[#f0f4f2] dark:hover:bg-[#1c2e22] transition-colors group">
+<td class="py-4 px-6 text-sm font-medium text-[#111813] dark:text-white">
+<span class="font-mono">#INV-2023-002</span>
+</td>
+<td class="py-4 px-6 text-sm text-[#111813] dark:text-white">
+                                        Oct 24, 2023 <span class="text-[#61896f] text-xs ml-1">10:30 AM</span>
+</td>
+<td class="py-4 px-6 text-sm text-[#111813] dark:text-white">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-gray-200 flex items-center justify-center text-gray-700 text-xs font-bold">W</div>
+                                            Walk-in Customer
+                                        </div>
+</td>
+<td class="py-4 px-6 text-sm text-[#111813] dark:text-white">Downtown</td>
+<td class="py-4 px-6 text-sm font-bold text-[#111813] dark:text-white text-right">$45.00</td>
+<td class="py-4 px-6 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
+                                            Paid
+                                        </span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="material-symbols-outlined text-[#61896f] text-[18px]" title="Synced to Cloud">cloud_done</span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-[#61896f] hover:text-[#111813] dark:hover:text-white">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+<button class="text-[#61896f] hover:text-[#111813] dark:hover:text-white">
+<span class="material-symbols-outlined text-[20px]">print</span>
+</button>
+<button class="text-[#61896f] hover:text-red-600">
+<span class="material-symbols-outlined text-[20px]">undo</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-[#f0f4f2] dark:hover:bg-[#1c2e22] transition-colors group">
+<td class="py-4 px-6 text-sm font-medium text-[#111813] dark:text-white">
+<span class="font-mono">#INV-2023-003</span>
+</td>
+<td class="py-4 px-6 text-sm text-[#111813] dark:text-white">
+                                        Oct 24, 2023 <span class="text-[#61896f] text-xs ml-1">09:15 AM</span>
+</td>
+<td class="py-4 px-6 text-sm text-[#111813] dark:text-white">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-purple-100 flex items-center justify-center text-purple-700 text-xs font-bold">SM</div>
+                                            Sarah Miller
+                                        </div>
+</td>
+<td class="py-4 px-6 text-sm text-[#111813] dark:text-white">Uptown Mall</td>
+<td class="py-4 px-6 text-sm font-bold text-[#111813] dark:text-white text-right">$320.00</td>
+<td class="py-4 px-6 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200">
+                                            Refunded
+                                        </span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="material-symbols-outlined text-[#61896f] text-[18px]" title="Synced to Cloud">cloud_done</span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-[#61896f] hover:text-[#111813] dark:hover:text-white">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+<button class="text-[#61896f] hover:text-[#111813] dark:hover:text-white">
+<span class="material-symbols-outlined text-[20px]">print</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-[#f0f4f2] dark:hover:bg-[#1c2e22] transition-colors group">
+<td class="py-4 px-6 text-sm font-medium text-[#111813] dark:text-white">
+<span class="font-mono">#INV-2023-004</span>
+</td>
+<td class="py-4 px-6 text-sm text-[#111813] dark:text-white">
+                                        Oct 23, 2023 <span class="text-[#61896f] text-xs ml-1">18:55 PM</span>
+</td>
+<td class="py-4 px-6 text-sm text-[#111813] dark:text-white">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-orange-100 flex items-center justify-center text-orange-700 text-xs font-bold">MJ</div>
+                                            Michael Jordan
+                                        </div>
+</td>
+<td class="py-4 px-6 text-sm text-[#111813] dark:text-white">Downtown</td>
+<td class="py-4 px-6 text-sm font-bold text-[#111813] dark:text-white text-right">$89.99</td>
+<td class="py-4 px-6 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
+                                            Paid
+                                        </span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="material-symbols-outlined text-orange-500 text-[18px]" title="Local Only (Not Synced)">cloud_off</span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-[#61896f] hover:text-[#111813] dark:hover:text-white">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+<button class="text-[#61896f] hover:text-[#111813] dark:hover:text-white">
+<span class="material-symbols-outlined text-[20px]">print</span>
+</button>
+<button class="text-[#61896f] hover:text-red-600">
+<span class="material-symbols-outlined text-[20px]">undo</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-[#f0f4f2] dark:hover:bg-[#1c2e22] transition-colors group">
+<td class="py-4 px-6 text-sm font-medium text-[#111813] dark:text-white">
+<span class="font-mono">#INV-2023-005</span>
+</td>
+<td class="py-4 px-6 text-sm text-[#111813] dark:text-white">
+                                        Oct 23, 2023 <span class="text-[#61896f] text-xs ml-1">14:20 PM</span>
+</td>
+<td class="py-4 px-6 text-sm text-[#111813] dark:text-white">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-teal-100 flex items-center justify-center text-teal-700 text-xs font-bold">AK</div>
+                                            Alex King
+                                        </div>
+</td>
+<td class="py-4 px-6 text-sm text-[#111813] dark:text-white">Airport Kiosk</td>
+<td class="py-4 px-6 text-sm font-bold text-[#111813] dark:text-white text-right">$12.50</td>
+<td class="py-4 px-6 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200">
+                                            Pending
+                                        </span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="material-symbols-outlined text-[#61896f] text-[18px]" title="Synced to Cloud">cloud_done</span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-[#61896f] hover:text-[#111813] dark:hover:text-white">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+<button class="text-[#61896f] hover:text-[#111813] dark:hover:text-white">
+<span class="material-symbols-outlined text-[20px]">print</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="border-t border-[#f0f4f2] dark:border-[#2a3c30] p-4 flex flex-col sm:flex-row justify-between items-center gap-4 bg-surface-light dark:bg-surface-dark">
+<div class="flex items-center gap-2 text-sm text-[#61896f] dark:text-[#8baea0]">
+<span>Rows per page:</span>
+<select class="border-none bg-[#f0f4f2] dark:bg-[#102216] rounded text-[#111813] dark:text-white text-sm py-1 pl-2 pr-6 focus:ring-0">
+<option>10</option>
+<option>25</option>
+<option>50</option>
+</select>
+<span class="ml-2">1-10 of 1,240</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center size-8 rounded hover:bg-[#f0f4f2] dark:hover:bg-[#2a3c30] text-[#61896f] dark:text-[#8baea0] disabled:opacity-50">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="flex items-center justify-center size-8 rounded bg-primary/20 text-[#102216] dark:text-white font-bold text-sm">1</button>
+<button class="flex items-center justify-center size-8 rounded hover:bg-[#f0f4f2] dark:hover:bg-[#2a3c30] text-[#111813] dark:text-white text-sm">2</button>
+<button class="flex items-center justify-center size-8 rounded hover:bg-[#f0f4f2] dark:hover:bg-[#2a3c30] text-[#111813] dark:text-white text-sm">3</button>
+<span class="text-[#61896f]">...</span>
+<button class="flex items-center justify-center size-8 rounded hover:bg-[#f0f4f2] dark:hover:bg-[#2a3c30] text-[#111813] dark:text-white text-sm">124</button>
+<button class="flex items-center justify-center size-8 rounded hover:bg-[#f0f4f2] dark:hover:bg-[#2a3c30] text-[#61896f] dark:text-[#8baea0]">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Spacer -->
+<div class="h-20"></div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>POS Login Screen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#10b981","primary-hover": "#059669","background-light": "#f8fafc","surface": "#ffffff",
+                        "surface-hover": "#f1f5f9","border-light": "#e2e8f0","text-main": "#0f172a","text-secondary": "#64748b","text-muted": "#94a3b8"},
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
+                        'glow': '0 0 15px rgba(16, 185, 129, 0.3)',
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }.no-scrollbar {
+            -ms-overflow-style: none;scrollbar-width: none;}
+    </style>
+</head>
+<body class="bg-background-light font-display h-screen flex flex-col overflow-hidden text-text-main">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-border-light px-6 py-3 bg-surface z-10 shadow-sm">
+<div class="flex items-center gap-4 text-text-main">
+<div class="size-8 flex items-center justify-center bg-primary rounded text-white shadow-sm">
+<span class="material-symbols-outlined text-[20px] font-bold">storefront</span>
+</div>
+<h2 class="text-text-main text-lg font-bold leading-tight tracking-[-0.015em]">RetailOS <span class="text-xs font-normal text-primary ml-1 bg-primary/10 px-1.5 py-0.5 rounded-full">v2.4.1</span></h2>
+</div>
+<div class="flex gap-3">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-hover border border-border-light">
+<div class="size-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-xs font-medium text-text-secondary">Online</span>
+</div>
+<button class="flex items-center justify-center rounded-lg size-10 bg-surface border border-border-light text-text-secondary hover:text-primary hover:bg-surface-hover transition-colors shadow-sm">
+<span class="material-symbols-outlined">wifi</span>
+</button>
+<button class="flex items-center justify-center rounded-lg size-10 bg-surface border border-border-light text-text-secondary hover:text-primary hover:bg-surface-hover transition-colors shadow-sm">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-lg size-10 bg-surface border border-border-light text-text-secondary hover:text-primary hover:bg-surface-hover transition-colors shadow-sm">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+</header>
+<main class="flex-1 flex overflow-hidden">
+<section class="flex-1 flex flex-col justify-center items-center p-8 relative overflow-hidden bg-background-light">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+<div class="max-w-xl w-full flex flex-col gap-8 z-10">
+<div class="flex flex-col gap-2">
+<h1 class="text-4xl font-bold tracking-tight text-text-main">Welcome Back</h1>
+<p class="text-text-secondary text-lg">Select your profile to start your shift.</p>
+</div>
+<div class="w-full">
+<div class="flex gap-4 overflow-x-auto no-scrollbar pb-8 snap-x pt-2">
+<button class="snap-center shrink-0 flex flex-col items-center gap-3 p-4 rounded-xl bg-surface border-2 border-primary w-32 transition-all transform scale-105 shadow-glow group">
+<div class="relative">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-20 border-2 border-primary shadow-sm" data-alt="Portrait of Alex M." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD2IxrT3ZBgpGMQDcwe8k7C1nb9uRnSDD8IBumMI8Tm970IUV2XWTtT1RxE5Sd7IlmSO24puqIAodVJ2adSEBZ7GmtNxSsAbhDpmtl5j3SiVyLAxwsL0yZZimshks3g7OosYCJXeKMDwyHyEfDtNVGRUt6k415zc7LRnH__rVFe4cYbWgledFAA5V_LD77cAA78JUOL11ZPrCMLiaBMh4s38oANj2hOpNX6uX4Um_T35BOkyHnIxM9_PaGMGwAw7q-A5bJSFCoHZws");'></div>
+<div class="absolute bottom-0 right-0 size-6 bg-primary rounded-full border-2 border-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-white font-bold">check</span>
+</div>
+</div>
+<span class="text-text-main font-bold text-sm">Alex M.</span>
+</button>
+<button class="snap-center shrink-0 flex flex-col items-center gap-3 p-4 rounded-xl bg-surface border border-border-light hover:border-primary/30 hover:shadow-soft w-32 transition-all opacity-80 hover:opacity-100">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-20 grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all" data-alt="Portrait of Sarah J." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAWyQVnyQSeangyFf2LZ3JV6ANlNfCSM5JG7nBgqYOneMZkNA2Hkfto2ttmuiYWb7uH5FWuzFOsZgqW6-JdhObpOhBgVwsVylPpRiBDttiSRO5_0TMWPERDCdk8wuTnxAbF-6l2OHS3Kh5DMl1CwBGAqanNDGUXGDS_5CQzpWPiS0Fu523JNHP-IAhAKiPoDbYvjJlr8bQ5uD79neE3jdPB_HLrj1WxveZH10GFRdsyYOiLWBaKsot1VM4OEdJOTZpBH4Zx31I-iHs");'></div>
+<span class="text-text-secondary font-medium text-sm group-hover:text-text-main">Sarah J.</span>
+</button>
+<button class="snap-center shrink-0 flex flex-col items-center gap-3 p-4 rounded-xl bg-surface border border-border-light hover:border-primary/30 hover:shadow-soft w-32 transition-all opacity-80 hover:opacity-100">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-20 grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all" data-alt="Portrait of Mike T." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDRtYrOCNIl_aQO1P1_0NObSDdiJ8wmjDQeRw9LbbkR6m0iHJtWOOv1hl-GDMwElh5i1FfiR-tlJKO74CXZkJaHz_C-w_HTn40mfUuI29icytMdCz_4fPOiEp6aFj81iJVHSTWa5p248ey8N0_F60BCapH8nUTxQXAPBUO-mnOPjQgYVSShaM4IO5takD3RGe5kzRR_x4hEYagM1-EsGrjM3x7gTOlqnuZ9QaQcTDg8PrAjGlolSyV0M_SVpHDPpdoxOW5LtM4_Eqg");'></div>
+<span class="text-text-secondary font-medium text-sm group-hover:text-text-main">Mike T.</span>
+</button>
+<button class="snap-center shrink-0 flex flex-col items-center gap-3 p-4 rounded-xl bg-surface border border-border-light hover:border-primary/30 hover:shadow-soft w-32 transition-all opacity-80 hover:opacity-100">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-20 grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all" data-alt="Portrait of Emily R." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD_gdZF0hlyqYv7I5x_jJEIzGdOvw98-9IT36eL3pQubYIYAzfSlxiMoe4a4TQA6im8JX43F4wimUOdQTN_foKNQHnmaFaMOSiIC_Y7wV3PD_fNQlxPB1j2GeA9ZJW0WwH4vNXM6YOVy_o-5Ywiba4zOu8Hb2dWCzJ-sByamXD-8jySo7DtyFBt3qfWnyNjv-MKEMBMOepNQ3yUxBjRP_7Br4iS_G8n7HKu7YaydkzU9pYl-mdUL78XTA8GK_4OIfKiAqU2LW-tNqo");'></div>
+<span class="text-text-secondary font-medium text-sm group-hover:text-text-main">Emily R.</span>
+</button>
+<button class="snap-center shrink-0 flex flex-col items-center justify-center gap-3 p-4 rounded-xl bg-surface-hover/50 border border-dashed border-text-muted hover:border-primary hover:bg-surface-hover w-32 transition-all group">
+<div class="rounded-full size-20 flex items-center justify-center bg-white shadow-sm border border-border-light group-hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-3xl text-text-muted group-hover:text-primary transition-colors">add</span>
+</div>
+<span class="text-text-secondary font-medium text-sm group-hover:text-primary transition-colors">Other User</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-8 px-4 py-3 bg-surface-hover/50 rounded-lg w-fit border border-border-light/50">
+<span class="material-symbols-outlined text-primary text-sm">info</span>
+<p class="text-xs text-text-secondary">Long press on profile for manager options</p>
+</div>
+</div>
+</section>
+<section class="w-full max-w-md bg-surface border-l border-border-light flex flex-col justify-center p-8 shadow-2xl z-20">
+<div class="w-full max-w-[340px] mx-auto flex flex-col gap-8">
+<div class="flex flex-col items-center gap-6">
+<p class="text-text-muted text-sm font-medium uppercase tracking-wider">Enter PIN</p>
+<div class="flex gap-4 justify-center">
+<div class="size-4 rounded-full bg-primary shadow-glow"></div>
+<div class="size-4 rounded-full bg-primary shadow-glow"></div>
+<div class="size-4 rounded-full bg-border-light border border-text-muted/20"></div>
+<div class="size-4 rounded-full bg-border-light border border-text-muted/20"></div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<button class="h-20 rounded-xl bg-white border border-border-light border-b-2 hover:bg-surface-hover hover:border-b-primary/50 active:bg-primary/5 text-text-main text-2xl font-bold transition-all shadow-sm flex items-center justify-center">1</button>
+<button class="h-20 rounded-xl bg-white border border-border-light border-b-2 hover:bg-surface-hover hover:border-b-primary/50 active:bg-primary/5 text-text-main text-2xl font-bold transition-all shadow-sm flex items-center justify-center">2</button>
+<button class="h-20 rounded-xl bg-white border border-border-light border-b-2 hover:bg-surface-hover hover:border-b-primary/50 active:bg-primary/5 text-text-main text-2xl font-bold transition-all shadow-sm flex items-center justify-center">3</button>
+<button class="h-20 rounded-xl bg-white border border-border-light border-b-2 hover:bg-surface-hover hover:border-b-primary/50 active:bg-primary/5 text-text-main text-2xl font-bold transition-all shadow-sm flex items-center justify-center">4</button>
+<button class="h-20 rounded-xl bg-white border border-border-light border-b-2 hover:bg-surface-hover hover:border-b-primary/50 active:bg-primary/5 text-text-main text-2xl font-bold transition-all shadow-sm flex items-center justify-center">5</button>
+<button class="h-20 rounded-xl bg-white border border-border-light border-b-2 hover:bg-surface-hover hover:border-b-primary/50 active:bg-primary/5 text-text-main text-2xl font-bold transition-all shadow-sm flex items-center justify-center">6</button>
+<button class="h-20 rounded-xl bg-white border border-border-light border-b-2 hover:bg-surface-hover hover:border-b-primary/50 active:bg-primary/5 text-text-main text-2xl font-bold transition-all shadow-sm flex items-center justify-center">7</button>
+<button class="h-20 rounded-xl bg-white border border-border-light border-b-2 hover:bg-surface-hover hover:border-b-primary/50 active:bg-primary/5 text-text-main text-2xl font-bold transition-all shadow-sm flex items-center justify-center">8</button>
+<button class="h-20 rounded-xl bg-white border border-border-light border-b-2 hover:bg-surface-hover hover:border-b-primary/50 active:bg-primary/5 text-text-main text-2xl font-bold transition-all shadow-sm flex items-center justify-center">9</button>
+<button class="h-20 rounded-xl bg-surface-hover border border-transparent hover:bg-gray-200 text-text-secondary hover:text-text-main text-lg font-medium transition-all flex items-center justify-center group">
+<span class="material-symbols-outlined text-2xl group-active:scale-90 transition-transform">backspace</span>
+</button>
+<button class="h-20 rounded-xl bg-white border border-border-light border-b-2 hover:bg-surface-hover hover:border-b-primary/50 active:bg-primary/5 text-text-main text-2xl font-bold transition-all shadow-sm flex items-center justify-center">0</button>
+<button class="h-20 rounded-xl bg-primary hover:bg-primary-hover text-white text-2xl font-bold transition-all shadow-lg hover:shadow-xl hover:shadow-primary/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl font-bold">arrow_forward</span>
+</button>
+</div>
+<div class="flex flex-col items-center gap-4 mt-4">
+<button class="text-sm font-medium text-primary hover:text-primary-hover hover:underline underline-offset-4">
+                        Forgot PIN?
+                    </button>
+<div class="w-full h-px bg-border-light"></div>
+<button class="text-sm text-text-secondary hover:text-text-main transition-colors flex items-center gap-2 group">
+<span class="material-symbols-outlined text-[18px] group-hover:text-primary transition-colors">admin_panel_settings</span>
+                        Log in with Credentials
+                    </button>
+</div>
+</div>
+</section>
+</main>
+
+</body></html>

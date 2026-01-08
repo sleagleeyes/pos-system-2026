@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cash Drawer Operations</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                        "text-main": "#111813",
+                        "text-secondary": "#61896f",
+                        "border-color": "#dbe6df",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for table container if needed */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main font-display antialiased h-screen overflow-hidden flex flex-col">
+<!-- Top Navbar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-border-color bg-white px-8 py-3 shrink-0 z-10">
+<div class="flex items-center gap-4 text-text-main">
+<div class="size-10 bg-primary/20 rounded-lg flex items-center justify-center text-primary-dark">
+<span class="material-symbols-outlined text-[#0da841]">point_of_sale</span>
+</div>
+<div>
+<h2 class="text-text-main text-lg font-bold leading-tight tracking-[-0.015em] flex items-center gap-2">
+                    Register #04
+                    <span class="inline-flex items-center gap-1 rounded-full bg-green-50 px-2 py-0.5 text-xs font-medium text-green-700 ring-1 ring-inset ring-green-600/20">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-green-600"></span>
+</span>
+                        Online
+                    </span>
+</h2>
+<p class="text-xs text-text-secondary">Version 2.4.1 • Store #102</p>
+</div>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<div class="flex gap-3">
+<button class="flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-background-light border border-border-color hover:bg-gray-100 text-text-main text-sm font-bold leading-normal transition-colors">
+<span class="truncate">Help Center</span>
+</button>
+<button class="flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-red-50 border border-red-100 hover:bg-red-100 text-red-700 text-sm font-bold leading-normal transition-colors">
+<span class="truncate">Close</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-border-color"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold text-text-main">Alex M.</p>
+<p class="text-xs text-text-secondary">Cashier</p>
+</div>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 border-2 border-white shadow-sm" data-alt="User avatar placeholder showing a smiling person" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAgWPYQYQUjCOhqn-6-33zv2Phqn_JPhuEsFk10rsCELo-99rbRgS1nlLLktP05FepjmJwMVR6yddu2uYMWeEB7dx5ap7l_b0PkkxCZrU7A6BUFLi86vk-NrwTHonHaUxIZnvonWgAJ3Gg_AvrtFbtRcsMCY2fYPbJyXmvjETU456RHOEY0mWX5y51_j_2Hn591MJISeAqV7CxVRuqJ32vehcwkIa9L3Oyx5J9sjV6bvDjcpPbj2lEdUzmeVUSw2Q-Pa0j1q661LYE");'></div>
+</div>
+</div>
+</header>
+<!-- Main Content Layout -->
+<main class="flex flex-1 overflow-hidden">
+<!-- Left Column: Operations (Scrollable if needed, mostly fixed) -->
+<div class="w-full lg:w-7/12 xl:w-1/2 flex flex-col border-r border-border-color overflow-y-auto">
+<!-- Page Heading & Shift Info -->
+<div class="p-8 pb-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 mb-2">
+<button class="text-text-secondary hover:text-text-main transition-colors flex items-center">
+<span class="material-symbols-outlined text-xl">arrow_back</span>
+</button>
+<p class="text-text-secondary text-sm font-medium uppercase tracking-wider">Back to Dashboard</p>
+</div>
+<h1 class="text-text-main tracking-tight text-[32px] font-bold leading-tight">Cash Drawer Operations</h1>
+<div class="flex items-center gap-4 text-text-secondary text-sm mt-1">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-lg">schedule</span> Shift: Morning (08:00 - 14:00)</span>
+<span class="w-1 h-1 rounded-full bg-gray-300"></span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-lg">calendar_today</span> Oct 24, 2023</span>
+</div>
+</div>
+</div>
+<!-- Stats Section -->
+<div class="px-8 py-4">
+<div class="flex flex-wrap gap-4">
+<!-- Main Balance Card -->
+<div class="flex flex-col justify-between min-w-[240px] flex-[2] rounded-xl p-6 bg-white border border-border-color shadow-[0_2px_8px_rgba(0,0,0,0.04)] relative overflow-hidden group">
+<div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-8xl text-primary">account_balance_wallet</span>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-1">
+<p class="text-text-secondary text-sm font-semibold uppercase tracking-wide">Expected in Drawer</p>
+<span class="material-symbols-outlined text-base text-text-secondary cursor-help" title="Calculated based on opening float + cash sales - cash outs">info</span>
+</div>
+<p class="text-text-main tracking-tight text-5xl font-bold leading-none my-3">$452.50</p>
+<p class="text-[#0da841] text-sm font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-lg">trending_up</span>
+                                +$252.50 since opening
+                            </p>
+</div>
+</div>
+<!-- Secondary Stat -->
+<div class="flex flex-col justify-center min-w-[140px] flex-1 rounded-xl p-5 bg-[#fcfdfc] border border-border-color">
+<p class="text-text-secondary text-xs font-semibold uppercase mb-1">Opening Float</p>
+<p class="text-text-main text-2xl font-bold">$200.00</p>
+<p class="text-text-secondary text-xs mt-1">Authorized by Manager</p>
+</div>
+<!-- Secondary Stat -->
+<div class="flex flex-col justify-center min-w-[140px] flex-1 rounded-xl p-5 bg-[#fcfdfc] border border-border-color">
+<p class="text-text-secondary text-xs font-semibold uppercase mb-1">Cash Sales</p>
+<p class="text-text-main text-2xl font-bold">$310.00</p>
+<p class="text-text-secondary text-xs mt-1">12 Transactions</p>
+</div>
+</div>
+</div>
+<!-- Quick Actions Grid -->
+<div class="px-8 py-6 flex-1">
+<h3 class="text-text-main tracking-light text-xl font-bold leading-tight mb-4">Quick Actions</h3>
+<div class="grid grid-cols-2 gap-4">
+<!-- Cash Out Button -->
+<button class="group flex flex-col items-center justify-center gap-3 rounded-xl p-6 bg-white border border-border-color hover:border-red-200 hover:bg-red-50/50 transition-all shadow-sm hover:shadow-md cursor-pointer h-40">
+<div class="size-14 rounded-full bg-red-100 text-red-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">remove</span>
+</div>
+<div class="text-center">
+<p class="text-text-main text-lg font-bold group-hover:text-red-700">Petty Cash Out</p>
+<p class="text-text-secondary text-sm group-hover:text-red-600/70">Expenses, Drops, Refunds</p>
+</div>
+</button>
+<!-- Cash In Button -->
+<button class="group flex flex-col items-center justify-center gap-3 rounded-xl p-6 bg-white border border-border-color hover:border-green-200 hover:bg-green-50/50 transition-all shadow-sm hover:shadow-md cursor-pointer h-40">
+<div class="size-14 rounded-full bg-green-100 text-green-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">add</span>
+</div>
+<div class="text-center">
+<p class="text-text-main text-lg font-bold group-hover:text-green-700">Cash In</p>
+<p class="text-text-secondary text-sm group-hover:text-green-600/70">Add Float, Change Order</p>
+</div>
+</button>
+<!-- Safe Drop Button -->
+<button class="group flex flex-col items-center justify-center gap-3 rounded-xl p-6 bg-white border border-border-color hover:border-blue-200 hover:bg-blue-50/50 transition-all shadow-sm hover:shadow-md cursor-pointer h-40">
+<div class="size-14 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">lock_clock</span>
+</div>
+<div class="text-center">
+<p class="text-text-main text-lg font-bold group-hover:text-blue-700">Safe Drop</p>
+<p class="text-text-secondary text-sm group-hover:text-blue-600/70">Transfer excess to safe</p>
+</div>
+</button>
+<!-- Close Shift Button -->
+<button class="group flex flex-col items-center justify-center gap-3 rounded-xl p-6 bg-primary border border-transparent hover:bg-[#0fd652] transition-all shadow-md hover:shadow-lg cursor-pointer h-40">
+<div class="size-14 rounded-full bg-black/10 text-text-main flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">fact_check</span>
+</div>
+<div class="text-center">
+<p class="text-text-main text-lg font-bold">Close Shift</p>
+<p class="text-text-main/70 text-sm">Count &amp; Reconcile Drawer</p>
+</div>
+</button>
+</div>
+</div>
+</div>
+<!-- Right Column: History / Transaction Log -->
+<div class="hidden lg:flex flex-col w-5/12 xl:w-1/2 bg-[#fcfdfc]">
+<div class="p-8 pb-4 border-b border-border-color flex justify-between items-end">
+<div>
+<h3 class="text-text-main tracking-light text-xl font-bold leading-tight">Recent Activity</h3>
+<p class="text-text-secondary text-sm mt-1">Real-time log of this shift's movements.</p>
+</div>
+<button class="text-primary text-sm font-bold hover:underline flex items-center gap-1">
+                    View Full History <span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-0">
+<table class="w-full text-left border-collapse">
+<thead class="bg-background-light sticky top-0 z-10 shadow-sm">
+<tr>
+<th class="p-4 pl-8 text-xs font-semibold text-text-secondary uppercase tracking-wider w-24">Time</th>
+<th class="p-4 text-xs font-semibold text-text-secondary uppercase tracking-wider">Type / Reason</th>
+<th class="p-4 text-xs font-semibold text-text-secondary uppercase tracking-wider text-right">Amount</th>
+<th class="p-4 pr-8 text-xs font-semibold text-text-secondary uppercase tracking-wider w-16 text-center">User</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-color bg-white">
+<!-- Row 1 -->
+<tr class="hover:bg-background-light transition-colors group">
+<td class="p-4 pl-8 text-sm text-text-secondary font-medium whitespace-nowrap">10:42 AM</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-lg">remove</span>
+</div>
+<div>
+<p class="text-sm font-bold text-text-main">Petty Cash Out</p>
+<p class="text-xs text-text-secondary">Lunch Expenses (Team)</p>
+</div>
+</div>
+</td>
+<td class="p-4 text-right text-sm font-bold text-text-main tabular-nums">-$45.00</td>
+<td class="p-4 pr-8 text-center">
+<div class="size-8 rounded-full bg-gray-200 text-xs font-bold text-gray-600 flex items-center justify-center mx-auto" title="Alex M.">AM</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-background-light transition-colors group">
+<td class="p-4 pl-8 text-sm text-text-secondary font-medium whitespace-nowrap">10:15 AM</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-green-50 text-green-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-lg">shopping_cart</span>
+</div>
+<div>
+<p class="text-sm font-bold text-text-main">Cash Sale</p>
+<p class="text-xs text-text-secondary">Receipt #1024-99</p>
+</div>
+</div>
+</td>
+<td class="p-4 text-right text-sm font-bold text-[#0da841] tabular-nums">+$82.50</td>
+<td class="p-4 pr-8 text-center">
+<div class="size-8 rounded-full bg-gray-200 text-xs font-bold text-gray-600 flex items-center justify-center mx-auto" title="Alex M.">AM</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-background-light transition-colors group">
+<td class="p-4 pl-8 text-sm text-text-secondary font-medium whitespace-nowrap">09:55 AM</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-green-50 text-green-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-lg">shopping_cart</span>
+</div>
+<div>
+<p class="text-sm font-bold text-text-main">Cash Sale</p>
+<p class="text-xs text-text-secondary">Receipt #1024-98</p>
+</div>
+</div>
+</td>
+<td class="p-4 text-right text-sm font-bold text-[#0da841] tabular-nums">+$15.00</td>
+<td class="p-4 pr-8 text-center">
+<div class="size-8 rounded-full bg-gray-200 text-xs font-bold text-gray-600 flex items-center justify-center mx-auto" title="Alex M.">AM</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-background-light transition-colors group">
+<td class="p-4 pl-8 text-sm text-text-secondary font-medium whitespace-nowrap">09:30 AM</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-lg">undo</span>
+</div>
+<div>
+<p class="text-sm font-bold text-text-main">Refund (Cash)</p>
+<p class="text-xs text-text-secondary">Return: Damaged Item</p>
+</div>
+</div>
+</td>
+<td class="p-4 text-right text-sm font-bold text-text-main tabular-nums">-$12.50</td>
+<td class="p-4 pr-8 text-center">
+<div class="size-8 rounded-full bg-purple-100 text-xs font-bold text-purple-600 flex items-center justify-center mx-auto" title="Manager Sarah">MS</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-background-light transition-colors group">
+<td class="p-4 pl-8 text-sm text-text-secondary font-medium whitespace-nowrap">08:00 AM</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-lg">login</span>
+</div>
+<div>
+<p class="text-sm font-bold text-text-main">Opening Float</p>
+<p class="text-xs text-text-secondary">Start of Shift</p>
+</div>
+</div>
+</td>
+<td class="p-4 text-right text-sm font-bold text-[#0da841] tabular-nums">+$200.00</td>
+<td class="p-4 pr-8 text-center">
+<div class="size-8 rounded-full bg-purple-100 text-xs font-bold text-purple-600 flex items-center justify-center mx-auto" title="Manager Sarah">MS</div>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Empty State Visual filler for design completeness -->
+<div class="flex flex-col items-center justify-center py-12 text-center opacity-50">
+<span class="material-symbols-outlined text-4xl text-gray-300 mb-2">history</span>
+<p class="text-sm text-text-secondary">End of visible history</p>
+</div>
+</div>
+<!-- Footer for table column -->
+<div class="p-4 border-t border-border-color bg-white flex justify-between items-center text-xs text-text-secondary">
+<span>Showing last 5 transactions</span>
+<div class="flex gap-2">
+<button class="px-2 py-1 rounded hover:bg-gray-100 disabled:opacity-50" disabled="">Prev</button>
+<button class="px-2 py-1 rounded hover:bg-gray-100">Next</button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

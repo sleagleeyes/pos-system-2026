@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tax Configuration - Retail POS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                        "surface-light": "#ffffff",
+                        "text-main": "#111813",
+                        "text-secondary": "#61896f",
+                        "input-bg": "#f0f4f2",
+                        "border-subtle": "#f0f4f2",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main flex flex-col min-h-screen overflow-x-hidden">
+<!-- Top Navigation -->
+<div class="bg-surface-light border-b border-border-subtle sticky top-0 z-20">
+<div class="px-6 md:px-10 py-3 flex items-center justify-between whitespace-nowrap">
+<div class="flex items-center gap-8">
+<!-- Logo & Brand -->
+<div class="flex items-center gap-4 text-text-main">
+<div class="size-8 flex items-center justify-center bg-primary/20 rounded-lg text-primary">
+<span class="material-symbols-outlined text-2xl">point_of_sale</span>
+</div>
+<h2 class="text-text-main text-lg font-bold leading-tight tracking-[-0.015em]">Retail POS</h2>
+</div>
+<!-- Search Bar -->
+<label class="hidden md:flex flex-col min-w-40 !h-10 max-w-64 group">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full transition-all group-focus-within:ring-2 ring-primary/50">
+<div class="text-text-secondary flex border-none bg-input-bg items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-main focus:outline-0 focus:ring-0 border-none bg-input-bg focus:border-none h-full placeholder:text-text-secondary px-4 rounded-l-none border-l-0 pl-2 text-sm font-normal leading-normal" placeholder="Search" value=""/>
+</div>
+</label>
+</div>
+<!-- Navigation Links -->
+<div class="flex flex-1 justify-end gap-8 items-center">
+<div class="hidden xl:flex items-center gap-9">
+<a class="text-text-main text-sm font-medium hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-text-main text-sm font-medium hover:text-primary transition-colors" href="#">Inventory</a>
+<a class="text-text-main text-sm font-medium hover:text-primary transition-colors" href="#">Sales</a>
+<a class="text-text-main text-sm font-medium hover:text-primary transition-colors" href="#">Customers</a>
+<a class="text-text-main text-sm font-bold border-b-2 border-primary pb-0.5" href="#">Settings</a>
+</div>
+<!-- Action Icons -->
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg size-10 bg-input-bg text-text-main hover:bg-gray-200 transition-colors" title="System Status: Online">
+<span class="material-symbols-outlined text-[20px] text-primary">cloud_done</span>
+</button>
+<button class="flex items-center justify-center rounded-lg size-10 bg-input-bg text-text-main hover:bg-gray-200 transition-colors relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2.5 right-2.5 size-2 bg-red-500 rounded-full border border-white"></span>
+</button>
+</div>
+<!-- Profile Avatar -->
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 border border-border-subtle cursor-pointer" data-alt="User profile avatar showing a smiling person" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAKPiTGyf7tniNbknVkIE4wtUQYxZLZcq_zVAFwNRrtyS-r9UOsuOQnmIIgRV3DDzOUYcLAF5o0BmjAJVQbg0Izi2l6QhXkVR2F7WcD4yzRoGt1Sd_ZiZlUdjGgENVYPV9bX-SGuTFtr6lzN_BFx3gMrpYRwaYRZbI2AswYmX-n5WpkrMJ0PmmSuWqkUNHZc_gM2LHiG5LHaYuQfE0UwR3u8dA6mxZUfjPXRGz5p5RcTAAIWqtmF0ZC4bvZa9sTbV7ViOB0qTlNhgM");'>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content Area -->
+<div class="layout-container flex h-full grow flex-col">
+<div class="w-full flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col w-full max-w-[1080px] px-6 md:px-10 flex-1">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap gap-2 py-4 items-center">
+<a class="text-text-secondary text-sm font-medium hover:underline" href="#">Settings</a>
+<span class="material-symbols-outlined text-text-secondary text-sm">chevron_right</span>
+<span class="text-text-main text-sm font-medium">Taxes</span>
+</div>
+<!-- Page Heading & Primary Action -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8">
+<div class="flex min-w-72 flex-col gap-2">
+<h1 class="text-text-main text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em]">Tax Configuration</h1>
+<p class="text-text-secondary text-base font-normal">Manage your global tax rates, VAT classes, and item-specific overrides.</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs text-text-secondary hidden md:block">Last synced: Just now</span>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 bg-primary hover:bg-[#0fd650] text-text-main text-sm font-bold shadow-sm transition-all transform active:scale-95">
+                            Save Changes
+                        </button>
+</div>
+</div>
+<!-- Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column (8/12) -->
+<div class="lg:col-span-8 flex flex-col gap-8">
+<!-- General Settings Card -->
+<div class="bg-surface-light rounded-xl p-6 shadow-sm border border-border-subtle">
+<h3 class="text-text-main text-xl font-bold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">tune</span>
+                                General Settings
+                            </h3>
+<div class="flex flex-col gap-6">
+<!-- Setting 1: Enable Tax -->
+<div class="flex items-center justify-between p-4 rounded-lg bg-background-light border border-border-subtle">
+<div class="flex flex-col gap-1">
+<p class="text-text-main text-base font-bold leading-tight">Tax Calculation</p>
+<p class="text-text-secondary text-sm font-normal">Enable automatic tax calculation for all POS transactions.</p>
+</div>
+<button aria-pressed="true" class="relative w-12 h-7 rounded-full transition-colors duration-200 focus:outline-none bg-primary cursor-pointer">
+<span class="absolute right-1 top-1 w-5 h-5 bg-white rounded-full shadow-md transform transition-transform duration-200"></span>
+</button>
+</div>
+<!-- Setting 2: Prices Include Tax -->
+<div class="flex items-center justify-between px-2">
+<div class="flex flex-col gap-1">
+<p class="text-text-main text-base font-medium leading-tight">Prices entered with tax included</p>
+<p class="text-text-secondary text-sm font-normal">If enabled, entered product prices are treated as gross values.</p>
+</div>
+<button aria-pressed="false" class="relative w-12 h-7 rounded-full transition-colors duration-200 focus:outline-none bg-input-bg cursor-pointer">
+<span class="absolute left-1 top-1 w-5 h-5 bg-white rounded-full shadow-md transform transition-transform duration-200"></span>
+</button>
+</div>
+<div class="h-px w-full bg-border-subtle"></div>
+<!-- Setting 3: Default Rate Input -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-2">
+<div class="flex flex-col gap-1">
+<p class="text-text-main text-base font-medium leading-tight">Default Global Tax Rate</p>
+<p class="text-text-secondary text-sm font-normal">Applied to items without a specific tax class.</p>
+</div>
+<div class="flex items-center w-full sm:w-auto relative">
+<input class="form-input block w-full sm:w-32 rounded-lg border-none bg-input-bg py-2.5 pl-4 pr-8 text-right text-text-main font-bold focus:ring-2 focus:ring-primary/50" type="text" value="20.00"/>
+<span class="absolute right-3 text-text-secondary font-medium">%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Tax Classes Table Card -->
+<div class="bg-surface-light rounded-xl p-6 shadow-sm border border-border-subtle">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-text-main text-xl font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">category</span>
+                                    Tax Classes
+                                </h3>
+<button class="flex items-center gap-2 px-4 py-2 bg-input-bg hover:bg-gray-200 rounded-lg text-sm font-bold text-text-main transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                                    Add Class
+                                </button>
+</div>
+<div class="overflow-x-auto rounded-lg border border-border-subtle">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-background-light text-text-secondary text-xs uppercase tracking-wider font-semibold">
+<th class="px-6 py-3 border-b border-border-subtle">Class Name</th>
+<th class="px-6 py-3 border-b border-border-subtle">Code</th>
+<th class="px-6 py-3 border-b border-border-subtle text-right">Rate</th>
+<th class="px-6 py-3 border-b border-border-subtle text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle bg-white">
+<tr class="group hover:bg-background-light transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-text-main">Standard VAT</td>
+<td class="px-6 py-4 text-sm text-text-secondary font-mono">STD</td>
+<td class="px-6 py-4 text-sm font-bold text-text-main text-right">20.00%</td>
+<td class="px-6 py-4 text-right">
+<button class="text-text-secondary hover:text-text-main p-1 rounded hover:bg-gray-200 transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</td>
+</tr>
+<tr class="group hover:bg-background-light transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-text-main">Reduced Rate</td>
+<td class="px-6 py-4 text-sm text-text-secondary font-mono">RED</td>
+<td class="px-6 py-4 text-sm font-bold text-text-main text-right">5.00%</td>
+<td class="px-6 py-4 text-right">
+<button class="text-text-secondary hover:text-text-main p-1 rounded hover:bg-gray-200 transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</td>
+</tr>
+<tr class="group hover:bg-background-light transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-text-main">Zero Rated / Exempt</td>
+<td class="px-6 py-4 text-sm text-text-secondary font-mono">ZERO</td>
+<td class="px-6 py-4 text-sm font-bold text-text-main text-right">0.00%</td>
+<td class="px-6 py-4 text-right">
+<button class="text-text-secondary hover:text-text-main p-1 rounded hover:bg-gray-200 transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Column (4/12) -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<!-- Product Exceptions Widget -->
+<div class="bg-surface-light rounded-xl p-6 shadow-sm border border-border-subtle h-full">
+<div class="flex flex-col gap-1 mb-6">
+<h3 class="text-text-main text-xl font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">percent</span>
+                                    Product Exceptions
+                                </h3>
+<p class="text-text-secondary text-sm">Assign specific tax rates to products that differ from the default.</p>
+</div>
+<!-- Search -->
+<div class="relative mb-4">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary text-[20px]">search</span>
+<input class="w-full bg-input-bg border-none rounded-lg py-2.5 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary/50 text-text-main placeholder:text-text-secondary/70" placeholder="Search product to override..." type="text"/>
+</div>
+<!-- List -->
+<div class="flex flex-col gap-3">
+<!-- Override Item 1 -->
+<div class="group flex items-center justify-between p-3 rounded-lg border border-border-subtle bg-white hover:border-primary/50 hover:shadow-sm transition-all">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-md bg-cover bg-center bg-gray-100 border border-border-subtle" data-alt="Icon representing baby formula product" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBCdKr86LMFjOWqNlwWwSm2IJnRLVqbsEsA5L-3Lm7tZpY9dPthoTN7PoARtNFzQKbe98FuMD-sMMShTm4Rf6M2vEvRqGxyppBeSxjhkBCYJ_n90qsJCmq0R8ayTzOSHY-e6k6W92ajVrZs5LeYaRU91EFy1nka7O70b4G8ZO6FL36CT9EKJWWFpdGfjq4GsXCwkS-wuVRglU5uAgcZ0Ypli1wX3W5Z5ztN8r4WQW9XK8OfHS_D9653wmnbcpKcfywTvqmiDrw2lZQ');"></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-text-main">Baby Formula</span>
+<span class="text-xs font-medium text-primary bg-primary/10 px-1.5 py-0.5 rounded w-fit">Zero Rated</span>
+</div>
+</div>
+<button class="text-text-secondary opacity-0 group-hover:opacity-100 hover:text-red-500 transition-all p-1">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+<!-- Override Item 2 -->
+<div class="group flex items-center justify-between p-3 rounded-lg border border-border-subtle bg-white hover:border-primary/50 hover:shadow-sm transition-all">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-md bg-cover bg-center bg-gray-100 border border-border-subtle" data-alt="Icon representing a gift card product" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDi-E319jlrESq0YSc_ppi6iLa6PVbM5OVzmOhW9Jh10gCdJ74kDzmUhguI0rvhwKBPY9YBrTep2Jv2qpSjWRJbnWG3vrsS6udNmpRHDj_pZJnmI5ovSvE-cHsF-fiVjippa-m9vqN-afsZg1cHpc5MWiHYS1-5As_kCKbio4DuKcsI-KAz_xEl0hh2Bm2680GLJXpNHiTv5YUFWNIy-GR74zJDC28oIfUpPuU0ED2CJANUtpGFDwTI3J0x7JXS9A5XVeElpUyfUFg');"></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-text-main">Gift Card</span>
+<span class="text-xs font-medium text-primary bg-primary/10 px-1.5 py-0.5 rounded w-fit">No Tax</span>
+</div>
+</div>
+<button class="text-text-secondary opacity-0 group-hover:opacity-100 hover:text-red-500 transition-all p-1">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+<!-- Override Item 3 -->
+<div class="group flex items-center justify-between p-3 rounded-lg border border-border-subtle bg-white hover:border-primary/50 hover:shadow-sm transition-all">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-md bg-cover bg-center bg-gray-100 border border-border-subtle" data-alt="Icon representing organic apples" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAR63UsqvdIb5s3O0VeFEUt0I2s4i_ZItv105wVUF0QM3QjduHJEal7yMjKg1i_Qv2hDJGzrV25UCUuIS4rhttm-Zrv-BfWcZiOhJFUCs6OYAuKywHwzMQuabCeWhp1e5tq6uy0JXuQykw9dIqgjTh5es9Dw_H6CRHLKvKXEzCvlUSkN_Dq1jl6cYmE6936io4Aig9VgIP1SArElJesWLbIbx8cq3KUWSZe30TMkfNveJ6mpVVPaZ_5dpgX8FC2iGvgccjHqlOrIvs');"></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-text-main">Organic Apples</span>
+<span class="text-xs font-medium text-primary bg-primary/10 px-1.5 py-0.5 rounded w-fit">Reduced Rate</span>
+</div>
+</div>
+<button class="text-text-secondary opacity-0 group-hover:opacity-100 hover:text-red-500 transition-all p-1">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+<button class="mt-2 w-full py-2 text-sm font-bold text-text-secondary hover:text-text-main hover:bg-input-bg rounded-lg border border-dashed border-text-secondary/30 transition-colors">
+                                    + View all exceptions
+                                </button>
+</div>
+</div>
+<!-- Help Card -->
+<div class="bg-primary/10 rounded-xl p-6 border border-primary/20">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5">info</span>
+<div>
+<h4 class="text-sm font-bold text-text-main mb-1">Compound Taxes?</h4>
+<p class="text-xs text-text-main leading-relaxed">
+                                        If your jurisdiction requires compound taxes (tax on tax), please enable "Advanced Tax Rules" in the <a class="underline decoration-primary hover:text-primary" href="#">Regional Settings</a>.
+                                    </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

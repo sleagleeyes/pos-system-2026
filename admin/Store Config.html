@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Store Configuration - POS System</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#13ec5b",
+              "background-light": "#f6f8f6",
+              "background-dark": "#102216",
+              "card-light": "#ffffff",
+              "card-dark": "#1a2e22",
+              "text-main": "#111813",
+              "text-secondary": "#61896f",
+              "border-color": "#dbe6df",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+        
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #13ec5b;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #13ec5b;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main dark:text-white overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- Sidebar -->
+<aside class="flex flex-col w-64 h-full bg-white dark:bg-card-dark border-r border-border-color dark:border-gray-800 flex-shrink-0 transition-colors">
+<div class="p-6 pb-2">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-gradient-to-br from-primary to-green-600 flex items-center justify-center text-black font-bold text-xl shadow-sm" data-alt="Abstract gradient logo in green">
+                        R
+                    </div>
+<div class="flex flex-col">
+<h1 class="text-text-main dark:text-white text-base font-bold leading-tight">RetailPOS</h1>
+<p class="text-text-secondary dark:text-gray-400 text-xs font-medium">Downtown Branch</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto py-4 px-3 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-main dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors group" href="#">
+<span class="material-symbols-outlined text-gray-500 group-hover:text-primary dark:text-gray-400">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-main dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors group" href="#">
+<span class="material-symbols-outlined text-gray-500 group-hover:text-primary dark:text-gray-400">shopping_cart</span>
+<span class="text-sm font-medium">Sales</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-main dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors group" href="#">
+<span class="material-symbols-outlined text-gray-500 group-hover:text-primary dark:text-gray-400">inventory_2</span>
+<span class="text-sm font-medium">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-main dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors group" href="#">
+<span class="material-symbols-outlined text-gray-500 group-hover:text-primary dark:text-gray-400">group</span>
+<span class="text-sm font-medium">Customers</span>
+</a>
+<div class="my-2 border-t border-dashed border-border-color dark:border-gray-700"></div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 dark:bg-primary/20 text-text-main dark:text-white font-medium shadow-sm ring-1 ring-primary/20 dark:ring-primary/10" href="#">
+<span class="material-symbols-outlined text-green-700 dark:text-green-400 font-bold">settings</span>
+<span class="text-sm">Store Config</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-main dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors group" href="#">
+<span class="material-symbols-outlined text-gray-500 group-hover:text-primary dark:text-gray-400">bar_chart</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+</nav>
+<div class="p-4 border-t border-border-color dark:border-gray-800">
+<div class="flex items-center gap-3 p-2 rounded-lg bg-gray-50 dark:bg-gray-800/50">
+<div class="h-8 w-8 rounded-full bg-gray-200 dark:bg-gray-700 bg-cover bg-center" data-alt="Portrait of the current user logged in" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAamwMTrca9OI5z9NfShxhv-Fkp8eLNyxjK4aU8kEvAZpOHye8pCce8Vivp1hhP9jdeMEAAIf_C9XaLeTTtfcwxo9_FgETbQ7joc3gdwHeUMQrJYcykqE1Skfah6sPdFjB8RXg1kVkWrTW22tYws-gfm6tDQO_p0PvDBquCU6xRqUiQi8yCJpD8nFtT57JplWs9vwOFzIJfU5b-ZFhQGBZM7yo1UlZpjhjhtBMioa1YM5yjhMxlBfES8TyYFjDN1nyNEm8uE-cwLIk');"></div>
+<div class="flex flex-col overflow-hidden">
+<p class="text-xs font-bold truncate dark:text-white">Admin User</p>
+<p class="text-[10px] text-gray-500 dark:text-gray-400 truncate">manager@store.com</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full overflow-hidden bg-background-light dark:bg-background-dark">
+<!-- Top Navbar -->
+<header class="flex items-center justify-between h-16 px-8 bg-white dark:bg-card-dark border-b border-border-color dark:border-gray-800 flex-shrink-0 z-10">
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-green-50 dark:bg-green-900/30 border border-green-100 dark:border-green-800">
+<div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+<span class="text-xs font-semibold text-green-700 dark:text-green-400">System Online</span>
+</div>
+<span class="text-gray-300 dark:text-gray-600">|</span>
+<div class="flex items-center gap-1.5 text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined text-[18px]">cloud_done</span>
+<span class="text-xs font-medium">Synced just now</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="relative p-2 text-gray-500 hover:text-text-main dark:text-gray-400 dark:hover:text-white transition-colors rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-card-dark"></span>
+</button>
+<button class="p-2 text-gray-500 hover:text-text-main dark:text-gray-400 dark:hover:text-white transition-colors rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-8">
+<div class="max-w-6xl mx-auto space-y-6">
+<!-- Page Heading -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h1 class="text-3xl font-black text-text-main dark:text-white tracking-tight">Store Configuration</h1>
+<p class="text-text-secondary dark:text-gray-400 mt-1">Manage store profile, regional settings, and visual branding.</p>
+</div>
+<button class="flex items-center gap-2 bg-primary hover:bg-green-400 text-black px-6 py-2.5 rounded-lg font-bold shadow-sm shadow-green-500/20 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]">save</span>
+                            Save Changes
+                        </button>
+</div>
+<!-- Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Left Column (Form Inputs) -->
+<div class="lg:col-span-2 space-y-6">
+<!-- General Information Card -->
+<div class="bg-card-light dark:bg-card-dark rounded-xl shadow-sm border border-border-color dark:border-gray-800 overflow-hidden">
+<div class="px-6 py-4 border-b border-border-color dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/20 flex items-center gap-3">
+<span class="material-symbols-outlined text-text-secondary dark:text-gray-400">storefront</span>
+<h2 class="text-lg font-bold text-text-main dark:text-white">General Information</h2>
+</div>
+<div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+<label class="flex flex-col gap-2">
+<span class="text-sm font-semibold text-text-main dark:text-gray-200">Store Name <span class="text-red-500">*</span></span>
+<input class="form-input w-full rounded-lg border-border-color dark:border-gray-700 bg-white dark:bg-gray-800/50 text-text-main dark:text-white focus:border-primary focus:ring-primary h-11 px-4 text-sm shadow-sm transition-colors placeholder:text-gray-400" type="text" value="RetailPOS Downtown"/>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-sm font-semibold text-text-main dark:text-gray-200">Tax ID / VAT</span>
+<input class="form-input w-full rounded-lg border-border-color dark:border-gray-700 bg-white dark:bg-gray-800/50 text-text-main dark:text-white focus:border-primary focus:ring-primary h-11 px-4 text-sm shadow-sm transition-colors placeholder:text-gray-400" placeholder="e.g. US-123456789" type="text"/>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-sm font-semibold text-text-main dark:text-gray-200">Contact Email</span>
+<input class="form-input w-full rounded-lg border-border-color dark:border-gray-700 bg-white dark:bg-gray-800/50 text-text-main dark:text-white focus:border-primary focus:ring-primary h-11 px-4 text-sm shadow-sm transition-colors placeholder:text-gray-400" type="email" value="manager@retailpos.com"/>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-sm font-semibold text-text-main dark:text-gray-200">Phone Number</span>
+<input class="form-input w-full rounded-lg border-border-color dark:border-gray-700 bg-white dark:bg-gray-800/50 text-text-main dark:text-white focus:border-primary focus:ring-primary h-11 px-4 text-sm shadow-sm transition-colors placeholder:text-gray-400" placeholder="+1 (555) 000-0000" type="tel"/>
+</label>
+<label class="flex flex-col gap-2 md:col-span-2">
+<span class="text-sm font-semibold text-text-main dark:text-gray-200">Store Address</span>
+<textarea class="form-textarea w-full rounded-lg border-border-color dark:border-gray-700 bg-white dark:bg-gray-800/50 text-text-main dark:text-white focus:border-primary focus:ring-primary px-4 py-3 text-sm shadow-sm transition-colors placeholder:text-gray-400 resize-none" rows="3">123 Market Street, Suite 400
+San Francisco, CA 94103</textarea>
+</label>
+</div>
+</div>
+<!-- Regional Settings Card -->
+<div class="bg-card-light dark:bg-card-dark rounded-xl shadow-sm border border-border-color dark:border-gray-800 overflow-hidden">
+<div class="px-6 py-4 border-b border-border-color dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/20 flex items-center gap-3">
+<span class="material-symbols-outlined text-text-secondary dark:text-gray-400">public</span>
+<h2 class="text-lg font-bold text-text-main dark:text-white">Regional &amp; Currency</h2>
+</div>
+<div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+<label class="flex flex-col gap-2">
+<span class="text-sm font-semibold text-text-main dark:text-gray-200">Currency</span>
+<div class="relative">
+<select class="form-select w-full rounded-lg border-border-color dark:border-gray-700 bg-white dark:bg-gray-800/50 text-text-main dark:text-white focus:border-primary focus:ring-primary h-11 pl-4 pr-10 text-sm shadow-sm transition-colors">
+<option>USD ($)</option>
+<option>EUR (€)</option>
+<option>GBP (£)</option>
+<option>JPY (¥)</option>
+</select>
+</div>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-sm font-semibold text-text-main dark:text-gray-200">Timezone</span>
+<div class="relative">
+<select class="form-select w-full rounded-lg border-border-color dark:border-gray-700 bg-white dark:bg-gray-800/50 text-text-main dark:text-white focus:border-primary focus:ring-primary h-11 pl-4 pr-10 text-sm shadow-sm transition-colors">
+<option>(GMT-08:00) Pacific Time</option>
+<option>(GMT-05:00) Eastern Time</option>
+<option>(GMT+00:00) UTC</option>
+</select>
+</div>
+</label>
+<div class="md:col-span-2 flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800/30 rounded-lg border border-border-color dark:border-gray-700">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-text-main dark:text-white">Tax Inclusive Pricing</span>
+<span class="text-xs text-text-secondary dark:text-gray-400">Prices displayed on POS include tax</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-gray-300 appearance-none cursor-pointer transition-all duration-300" id="toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer transition-colors duration-300" for="toggle"></label>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (Branding & Identity) -->
+<div class="space-y-6">
+<!-- Receipt Branding -->
+<div class="bg-card-light dark:bg-card-dark rounded-xl shadow-sm border border-border-color dark:border-gray-800 overflow-hidden h-fit">
+<div class="px-6 py-4 border-b border-border-color dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/20 flex items-center gap-3">
+<span class="material-symbols-outlined text-text-secondary dark:text-gray-400">receipt_long</span>
+<h2 class="text-lg font-bold text-text-main dark:text-white">Receipt Logo</h2>
+</div>
+<div class="p-6 flex flex-col items-center">
+<div class="w-full border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl p-8 flex flex-col items-center justify-center gap-3 text-center hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors cursor-pointer group">
+<div class="h-16 w-16 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-300 text-3xl">upload_file</span>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-sm font-bold text-primary">Click to upload</p>
+<p class="text-xs text-gray-400">SVG, PNG or JPG (max. 2MB)</p>
+</div>
+</div>
+<p class="mt-4 text-xs text-text-secondary dark:text-gray-400 text-center">This logo will be printed in monochrome at the top of customer receipts.</p>
+</div>
+</div>
+<!-- Brand Customization -->
+<div class="bg-card-light dark:bg-card-dark rounded-xl shadow-sm border border-border-color dark:border-gray-800 overflow-hidden h-fit">
+<div class="px-6 py-4 border-b border-border-color dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/20 flex items-center gap-3">
+<span class="material-symbols-outlined text-text-secondary dark:text-gray-400">palette</span>
+<h2 class="text-lg font-bold text-text-main dark:text-white">Brand Identity</h2>
+</div>
+<div class="p-6 flex flex-col gap-6">
+<div>
+<label class="text-sm font-semibold text-text-main dark:text-gray-200 block mb-3">Primary Brand Color</label>
+<div class="flex items-center gap-3 flex-wrap">
+<!-- Color Options -->
+<button class="w-10 h-10 rounded-full bg-[#13ec5b] ring-2 ring-offset-2 ring-offset-white dark:ring-offset-card-dark ring-[#13ec5b] shadow-sm"></button>
+<button class="w-10 h-10 rounded-full bg-[#3b82f6] hover:ring-2 ring-offset-2 ring-offset-white dark:ring-offset-card-dark ring-[#3b82f6] transition-all shadow-sm"></button>
+<button class="w-10 h-10 rounded-full bg-[#f97316] hover:ring-2 ring-offset-2 ring-offset-white dark:ring-offset-card-dark ring-[#f97316] transition-all shadow-sm"></button>
+<button class="w-10 h-10 rounded-full bg-[#a855f7] hover:ring-2 ring-offset-2 ring-offset-white dark:ring-offset-card-dark ring-[#a855f7] transition-all shadow-sm"></button>
+<button class="w-10 h-10 rounded-full bg-white border border-gray-300 flex items-center justify-center text-gray-500 hover:bg-gray-50 transition-colors">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+</div>
+<!-- Live Preview Mockup -->
+<div class="bg-gray-100 dark:bg-black/20 rounded-lg p-4 border border-border-color dark:border-gray-700">
+<p class="text-[10px] uppercase tracking-wider font-bold text-gray-400 mb-2">Live POS Preview</p>
+<div class="bg-white dark:bg-card-dark rounded-md shadow-sm border border-gray-200 dark:border-gray-700 p-3 flex flex-col gap-3">
+<div class="h-2 w-1/3 bg-gray-200 dark:bg-gray-700 rounded-full"></div>
+<div class="flex gap-2">
+<div class="h-8 flex-1 bg-gray-100 dark:bg-gray-800 rounded"></div>
+<div class="h-8 w-16 bg-primary rounded flex items-center justify-center text-black text-[10px] font-bold">PAY</div>
+</div>
+</div>
+<p class="text-[10px] text-gray-400 mt-2 text-center">Changes apply instantly to all POS terminals.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Space -->
+<div class="h-12"></div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>POS System - Main Terminal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "primary-dark": "#059669", 
+                        "surface-light": "#ffffff",
+                        "surface-subtle": "#f3f4f6",
+                        "text-main": "#111827",
+                        "text-muted": "#6b7280",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>.custom-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f3f4f6;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af;
+        }input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-display h-screen w-full flex overflow-hidden selection:bg-primary selection:text-black">
+<aside class="w-20 lg:w-64 flex flex-col border-r border-gray-200 bg-white h-full shrink-0 transition-all duration-300">
+<div class="p-4 flex flex-col h-full justify-between">
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 shrink-0 border-2 border-gray-100 shadow-sm" data-alt="User avatar with gradient background" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBnkGdQO7hCnTeYNF5rbHhjBj1ubtW3kmVAPB12zW5qoLGPhBfqjDUqkmucQj9Okz9KORwZxfhTkXwjwuV6K2LeZZrkD3tZXcFMPUKR8KVdTwsEGI0vLzvUsVuOIjbui5ExF89LW8JTiPggc9cTaRsGT07hhZVHj3qOY1fILT_KzoKxIpFjvMnHCWKduPibgkqxyjwaaahke2p91VBSixFB8ZzNXO62u302GYM9fOGV1EN3JuxGHHYC9oQmpDvHKOgqUuPut_GvgF8");'></div>
+<div class="hidden lg:flex flex-col">
+<h1 class="text-gray-900 text-sm font-bold leading-tight">Sarah J.</h1>
+<p class="text-gray-500 text-xs font-normal">Cashier #04</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg bg-primary text-black shadow-sm group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">point_of_sale</span>
+<p class="hidden lg:block text-sm font-bold">POS</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-gray-100 text-gray-500 hover:text-gray-900 transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<p class="hidden lg:block text-sm font-medium">Inventory</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-gray-100 text-gray-500 hover:text-gray-900 transition-colors" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<p class="hidden lg:block text-sm font-medium">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-gray-100 text-gray-500 hover:text-gray-900 transition-colors" href="#">
+<span class="material-symbols-outlined">description</span>
+<p class="hidden lg:block text-sm font-medium">Reports</p>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-gray-100 text-gray-500 hover:text-gray-900 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="hidden lg:block text-sm font-medium">Settings</p>
+</a>
+<div class="hidden lg:flex items-center gap-2 px-3 py-2 mt-2 bg-gray-100 rounded-lg border border-gray-200">
+<div class="size-2 rounded-full bg-green-500 animate-pulse"></div>
+<span class="text-xs text-green-700 font-medium">System Online</span>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col min-w-0 h-full">
+<header class="h-16 flex items-center justify-between px-6 border-b border-gray-200 bg-white shrink-0 z-20">
+<div class="flex items-center gap-4">
+<div class="p-2 bg-green-50 rounded-lg text-green-600">
+<span class="material-symbols-outlined">storefront</span>
+</div>
+<div>
+<h2 class="text-gray-900 text-lg font-bold leading-tight">FreshMart - Downtown Branch</h2>
+<p class="text-gray-500 text-xs">Terminal ID: T-8821 • v2.4.0</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center size-10 rounded-lg bg-gray-100 text-gray-500 hover:text-gray-900 hover:bg-gray-200 transition-colors" title="Notifications">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center size-10 rounded-lg bg-gray-100 text-gray-500 hover:text-gray-900 hover:bg-gray-200 transition-colors" title="Lock Terminal">
+<span class="material-symbols-outlined">lock</span>
+</button>
+<button class="flex items-center justify-center size-10 rounded-lg bg-red-50 text-red-500 hover:bg-red-100 transition-colors" title="Logout">
+<span class="material-symbols-outlined">logout</span>
+</button>
+</div>
+</header>
+<div class="flex-1 flex min-h-0 overflow-hidden bg-gray-50">
+<section class="flex-[3] flex flex-col min-w-0 border-r border-gray-200 bg-gray-50 relative">
+<div class="p-4 pb-2 flex flex-col gap-3 shrink-0 z-10 bg-gray-50">
+<label class="flex w-full items-center gap-3 bg-white border border-gray-200 rounded-xl h-12 px-4 shadow-sm focus-within:ring-2 focus-within:ring-primary/50 transition-all">
+<span class="material-symbols-outlined text-gray-400">search</span>
+<input class="bg-transparent border-none text-gray-900 placeholder-gray-400 w-full focus:ring-0 p-0 text-base" placeholder="Search products by SKU, Name or Barcode..." type="text"/>
+<span class="text-xs px-2 py-1 rounded bg-gray-100 text-gray-500 font-mono border border-gray-200">F1</span>
+</label>
+<div class="flex gap-2 overflow-x-auto custom-scroll pb-2 select-none">
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-primary text-black text-sm font-bold whitespace-nowrap shadow-sm">
+<span class="material-symbols-outlined text-[18px]">apps</span>
+                            All Items
+                        </button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gray-200 hover:bg-gray-100 text-gray-700 text-sm font-medium whitespace-nowrap transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">lunch_dining</span>
+                            Short Eats
+                        </button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gray-200 hover:bg-gray-100 text-gray-700 text-sm font-medium whitespace-nowrap transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">nutrition</span>
+                            Vegetables
+                        </button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gray-200 hover:bg-gray-100 text-gray-700 text-sm font-medium whitespace-nowrap transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">local_cafe</span>
+                            Beverages
+                        </button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gray-200 hover:bg-gray-100 text-gray-700 text-sm font-medium whitespace-nowrap transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">cleaning_services</span>
+                            Household
+                        </button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gray-200 hover:bg-gray-100 text-gray-700 text-sm font-medium whitespace-nowrap transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">bakery_dining</span>
+                            Bakery
+                        </button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scroll p-4 pt-0">
+<div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
+<div class="group bg-white rounded-xl p-3 cursor-pointer transition-all border border-gray-200 hover:border-primary hover:shadow-md relative overflow-hidden">
+<div class="absolute top-2 right-2 bg-black/70 backdrop-blur-sm px-2 py-1 rounded text-xs font-mono text-white z-10">$2.50</div>
+<div class="aspect-square rounded-lg bg-cover bg-center mb-3 border border-gray-100" data-alt="Golden brown crispy chicken roll" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB1bxtMRuKM6hEZJsRVzahSJTDzMkvqhCLYvGq9d6CD1IDMgy-WGDMETJn_zwN9mDYbsK1J4tbds1IzdhKeOhm7j1FMErt-RPJ4IbsNwntwFPi2QsEEGc2Li_EZhmuwFlBS_1_NPi2ps-zMJ_PKiBKu2mEjGGjUF8SQHx-BEIqlzQBqTHGTnpWJ-bDlNl_rDoWKhc0Mo-7-Ug-k6FbnjVrtGud0etScKsaih7w9BSGHFj2XhXfjF40pIC0IzeaPbWrLd33M9d_57LQ");'></div>
+<h3 class="text-sm font-bold text-gray-900 truncate">Chicken Roll</h3>
+<p class="text-xs text-gray-500">#SKU-9921</p>
+</div>
+<div class="group bg-white rounded-xl p-3 cursor-pointer transition-all border border-gray-200 hover:border-primary hover:shadow-md relative overflow-hidden">
+<div class="absolute top-2 right-2 bg-black/70 backdrop-blur-sm px-2 py-1 rounded text-xs font-mono text-white z-10">$4.00</div>
+<div class="aspect-square rounded-lg bg-cover bg-center mb-3 border border-gray-100" data-alt="Fresh vegetable burger with lettuce" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCuIWCjPZsY17s3PAbJxjqQSqU5cL262Kh2TQH7shVNHLwEy-xnWvQvC25my5K7rz_x0sPpELmmx59nRKKasUukZG6d61GrAPOZ4Mmiw0-O6tQnE74tvN6e3XBXYL94SDL6Xm450sMC9G1NMCQGWFz8P_sFRO-6ORo78kw6FAdq6QfNYtEXYhUnTFzwuGaUsH01C_XLIuKUdrMz_FG4a_j-AmeKtjf0AK3q-9hY2Os5r8dRxB3WZEuIXH2RFsGNDKBkR_E3XWVHtd8");'></div>
+<h3 class="text-sm font-bold text-gray-900 truncate">Veg Burger</h3>
+<p class="text-xs text-gray-500">#SKU-8822</p>
+</div>
+<div class="group bg-white rounded-xl p-3 cursor-pointer transition-all border border-gray-200 hover:border-primary hover:shadow-md relative overflow-hidden">
+<div class="absolute top-2 right-2 bg-black/70 backdrop-blur-sm px-2 py-1 rounded text-xs font-mono text-white z-10">$1.20</div>
+<div class="aspect-square rounded-lg bg-cover bg-center mb-3 border border-gray-100" data-alt="Fresh orange carrots bundle" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCDqWAWspuBJc36fbrzJLT8HK-pXRUtqlMllN1HPyIc0dvu1mH9zxWqJOzeZuYUAVPVSCD_nm_53NYQqkRDOD2ADnsKiNPOd6SzEjnPoQPZmvOaas9pTmq5EfwP335r65AYmU4krElIZ7TmY1_HVL3Bx445duYlSTpOUrQYVSSHoBLHJ9I0EqEgj2tlJJNJ9D4K-J5FKv69l6ZUKP2LEW8-LKUeIDMlcn9Tygt6z6HaLLNsbqVycBaCP7IpHmuEChgFbKEok_cUGHI");'></div>
+<h3 class="text-sm font-bold text-gray-900 truncate">Carrot (1kg)</h3>
+<p class="text-xs text-gray-500">#SKU-1120</p>
+</div>
+<div class="group bg-white rounded-xl p-3 cursor-pointer transition-all border border-gray-200 hover:border-primary hover:shadow-md relative overflow-hidden">
+<div class="absolute top-2 right-2 bg-black/70 backdrop-blur-sm px-2 py-1 rounded text-xs font-mono text-white z-10">$3.50</div>
+<div class="aspect-square rounded-lg bg-cover bg-center mb-3 border border-gray-100" data-alt="Glass of iced coffee with milk" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBy1HOAQqJ3jRi9E2cqthP7Y0QpYWDAPHt0t58a6AIxj9UIKnvQy9xMstfaOQffOHoZtTeaCKw26ZLVvdGi2i6kS_p8AHYMPWqG5uboY78VCNloU_meSmtcZkGOV7Puf3GpAHNvDPNpvhGQ5X7rheA4o9qgORcAB4d4hj8oW0CgiI6RB9L10OsBWPMwMjqAcXe31cZUmNOeUYSj_a5jOPzjRG5szocVRGCin8C4PTjgwi70t1jbA58OfERKEiatvQbM36b_-6YlSzQ");'></div>
+<h3 class="text-sm font-bold text-gray-900 truncate">Iced Coffee</h3>
+<p class="text-xs text-gray-500">#SKU-3321</p>
+</div>
+<div class="group bg-white rounded-xl p-3 cursor-pointer transition-all border border-gray-200 hover:border-primary hover:shadow-md relative overflow-hidden">
+<div class="absolute top-2 right-2 bg-black/70 backdrop-blur-sm px-2 py-1 rounded text-xs font-mono text-white z-10">$0.80</div>
+<div class="aspect-square rounded-lg bg-cover bg-center mb-3 border border-gray-100" data-alt="White soap bar on surface" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBFXfAWmJ87QxYInp-DpAFllB9LiXW7hWLnJqRAj0dblruelyG0qfqSuRW6i6Kp6Vp6ugT-8UY1n_PqbnuDg7uracWCYWLilyfiFUEx0S-0CA-A1mAPsHw6Va-heXaYUsD2XiobRLqnYtjiyB7wotZe4_Z0pgE2_NOINuCydhXhF5eaiQJoquA8nxEjJfYPxk6NOzck_CdCaApKGmciGLybAafB1wxMu42q5f7MPvBgTzihIAu9bjcrgEsV0-71yMPs5CJF3531jxE");'></div>
+<h3 class="text-sm font-bold text-gray-900 truncate">Soap Bar</h3>
+<p class="text-xs text-gray-500">#SKU-5541</p>
+</div>
+<div class="group bg-white rounded-xl p-3 cursor-pointer transition-all border border-gray-200 hover:border-primary hover:shadow-md relative overflow-hidden">
+<div class="absolute top-2 right-2 bg-black/70 backdrop-blur-sm px-2 py-1 rounded text-xs font-mono text-white z-10">$5.50</div>
+<div class="aspect-square rounded-lg bg-cover bg-center mb-3 border border-gray-100" data-alt="Organic green apples" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC5Kw1fsGwFNh-hoNy95qvnJmesg7kgRI9FaNM1rl9HgaVI4M820zliaq1k2auztqJR5IgsAoIotmj6fQ9VgAY0fJSCPhdTxb5iIO4fxhSWur2ClhPfaviuUdklOjYWnRK4dgwTEh9kQg7dOalIHuoyJZItvKQSZD5FbqAjPCgiNSee0K3kacE0nEXI3yDCFg6q6NsXmAJiesZy3HNSyOVjuJI9GgbN3OYF8v6rYRvfv5rBQhvdBNvcqcpeY99zhc87-4_rie9CN1w");'></div>
+<h3 class="text-sm font-bold text-gray-900 truncate">Green Apple</h3>
+<p class="text-xs text-gray-500">#SKU-2211</p>
+</div>
+<div class="group bg-white rounded-xl p-3 cursor-pointer transition-all border border-gray-200 hover:border-primary hover:shadow-md relative overflow-hidden">
+<div class="absolute top-2 right-2 bg-black/70 backdrop-blur-sm px-2 py-1 rounded text-xs font-mono text-white z-10">$12.00</div>
+<div class="aspect-square rounded-lg bg-cover bg-center mb-3 border border-gray-100" data-alt="Whole raw chicken" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCEYA4bdnpw6XzZ4yebDkz2m0HucfiBzFsI8HP__kDAUwUxcCdixPPHI2ZurLFVdfVVgI5j_42JFZZtSYzJx2gjzEyVdSEwflqGZwB6n1UAleuzWWBdDDf2CfLlwS359qdASEfERTfbJrOxE_5u6fdiEHZnXrR5Qz96BWWmhM7FaK1oRxjFK_oQqsI1wzd7wXGFiq3fuJjBHOO1JqsiJ_6b2_JbwbGrSaPKT10jHM4zbPi4H5Sj7G5hkir2ayy9OOUbZK9-mXaRtEs");'></div>
+<h3 class="text-sm font-bold text-gray-900 truncate">Whole Chicken</h3>
+<p class="text-xs text-gray-500">#SKU-7771</p>
+</div>
+<div class="group bg-white rounded-xl p-3 cursor-pointer transition-all border border-gray-200 hover:border-primary hover:shadow-md relative overflow-hidden">
+<div class="absolute top-2 right-2 bg-black/70 backdrop-blur-sm px-2 py-1 rounded text-xs font-mono text-white z-10">$3.20</div>
+<div class="aspect-square rounded-lg bg-cover bg-center mb-3 border border-gray-100" data-alt="Carton of milk" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD_6gLCTzrMRIKFPidEdnxKWnUdQOswVTkVtg7GyxawB8__JP0hn841nTpN7cLAe9aw4H6tIZYMJdcgsJKSh3b3C04XMVg054GMlWVTMpDznfAd-HOn5FUTrw-YdlYtqORUsMXX6fLE-7KVN_rK3YXu6ndC6nKJWldNVLUKTw7VgCmkC7E0GX4vFUDbtqtYo5ewZ-Oxz1schNA_iZZde1siVXKYdaCoeF8alVA4aPov08KITDy4zNrD93iyTdZNdmEXjIm2ZPzANpY");'></div>
+<h3 class="text-sm font-bold text-gray-900 truncate">Fresh Milk</h3>
+<p class="text-xs text-gray-500">#SKU-1100</p>
+</div>
+</div>
+</div>
+</section>
+<section class="flex-[2] flex flex-col min-w-[420px] bg-white relative shadow-xl z-20 border-l border-gray-200">
+<div class="p-4 border-b border-gray-200 bg-white">
+<div class="flex gap-2">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">person_search</span>
+<input class="w-full bg-gray-50 border border-gray-200 rounded-lg pl-10 pr-4 py-2.5 text-sm text-gray-900 focus:ring-1 focus:ring-primary focus:border-primary" placeholder="Guest User (Walk-in)" type="text"/>
+</div>
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-700 border border-gray-200 rounded-lg px-3 transition-colors" title="Add New Customer">
+<span class="material-symbols-outlined">person_add</span>
+</button>
+</div>
+</div>
+<div class="px-4 py-2 bg-gray-50 grid grid-cols-12 gap-2 text-xs font-bold text-gray-500 uppercase tracking-wider border-b border-gray-100">
+<div class="col-span-4">Item</div>
+<div class="col-span-3 text-center">Qty</div>
+<div class="col-span-2 text-right">Price</div>
+<div class="col-span-3 text-right">Total</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scroll px-2 py-2">
+<div class="flex flex-col gap-1">
+<div class="group flex items-center p-2 rounded-lg hover:bg-gray-50 transition-colors">
+<div class="grid grid-cols-12 gap-2 w-full items-center">
+<div class="col-span-4 flex flex-col">
+<span class="text-sm font-semibold text-gray-900 truncate">Chicken Roll</span>
+<span class="text-[10px] text-gray-500">No Spicy</span>
+</div>
+<div class="col-span-3 flex items-center justify-center gap-2">
+<button class="size-6 flex items-center justify-center rounded bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors border border-gray-200">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="font-mono text-sm w-4 text-center text-gray-900 font-bold">2</span>
+<button class="size-6 flex items-center justify-center rounded bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors border border-gray-200">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+<div class="col-span-2 text-right text-xs font-mono text-gray-500">2.50</div>
+<div class="col-span-3 text-right font-mono font-bold text-gray-900 relative">
+                                    5.00
+                                    <button class="absolute -right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 text-red-500 hover:text-red-600 p-1">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+</div>
+</div>
+<div class="group flex items-center p-2 rounded-lg hover:bg-gray-50 transition-colors">
+<div class="grid grid-cols-12 gap-2 w-full items-center">
+<div class="col-span-4 flex flex-col">
+<span class="text-sm font-semibold text-gray-900 truncate">Iced Coffee</span>
+<span class="text-[10px] text-green-600 font-medium">Discount 10%</span>
+</div>
+<div class="col-span-3 flex items-center justify-center gap-2">
+<button class="size-6 flex items-center justify-center rounded bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors border border-gray-200">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="font-mono text-sm w-4 text-center text-gray-900 font-bold">1</span>
+<button class="size-6 flex items-center justify-center rounded bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors border border-gray-200">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+<div class="col-span-2 text-right text-xs font-mono text-gray-500">3.50</div>
+<div class="col-span-3 text-right font-mono font-bold text-gray-900 relative">
+                                    3.15
+                                    <button class="absolute -right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 text-red-500 hover:text-red-600 p-1">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+</div>
+</div>
+<div class="group flex items-center p-2 rounded-lg hover:bg-gray-50 transition-colors">
+<div class="grid grid-cols-12 gap-2 w-full items-center">
+<div class="col-span-4 flex flex-col">
+<span class="text-sm font-semibold text-gray-900 truncate">Carrot (1kg)</span>
+</div>
+<div class="col-span-3 flex items-center justify-center gap-2">
+<button class="size-6 flex items-center justify-center rounded bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors border border-gray-200">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="font-mono text-sm w-4 text-center text-gray-900 font-bold">3</span>
+<button class="size-6 flex items-center justify-center rounded bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors border border-gray-200">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+<div class="col-span-2 text-right text-xs font-mono text-gray-500">1.20</div>
+<div class="col-span-3 text-right font-mono font-bold text-gray-900 relative">
+                                    3.60
+                                    <button class="absolute -right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 text-red-500 hover:text-red-600 p-1">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-gray-50 border-t border-gray-200 p-4 flex flex-col gap-4">
+<div class="flex gap-4">
+<div class="hidden xl:grid grid-cols-3 gap-1 w-36 shrink-0">
+<button class="h-8 rounded bg-white hover:bg-gray-100 text-gray-900 text-sm font-mono border border-gray-200 shadow-sm transition-colors">1</button>
+<button class="h-8 rounded bg-white hover:bg-gray-100 text-gray-900 text-sm font-mono border border-gray-200 shadow-sm transition-colors">2</button>
+<button class="h-8 rounded bg-white hover:bg-gray-100 text-gray-900 text-sm font-mono border border-gray-200 shadow-sm transition-colors">3</button>
+<button class="h-8 rounded bg-white hover:bg-gray-100 text-gray-900 text-sm font-mono border border-gray-200 shadow-sm transition-colors">4</button>
+<button class="h-8 rounded bg-white hover:bg-gray-100 text-gray-900 text-sm font-mono border border-gray-200 shadow-sm transition-colors">5</button>
+<button class="h-8 rounded bg-white hover:bg-gray-100 text-gray-900 text-sm font-mono border border-gray-200 shadow-sm transition-colors">6</button>
+<button class="h-8 rounded bg-white hover:bg-gray-100 text-gray-900 text-sm font-mono border border-gray-200 shadow-sm transition-colors">7</button>
+<button class="h-8 rounded bg-white hover:bg-gray-100 text-gray-900 text-sm font-mono border border-gray-200 shadow-sm transition-colors">8</button>
+<button class="h-8 rounded bg-white hover:bg-gray-100 text-gray-900 text-sm font-mono border border-gray-200 shadow-sm transition-colors">9</button>
+<button class="h-8 rounded bg-white hover:bg-gray-100 text-gray-900 text-sm font-mono border border-gray-200 shadow-sm transition-colors">.</button>
+<button class="h-8 rounded bg-white hover:bg-gray-100 text-gray-900 text-sm font-mono border border-gray-200 shadow-sm transition-colors">0</button>
+<button class="h-8 rounded bg-white hover:bg-red-50 text-red-500 text-sm font-mono border border-gray-200 shadow-sm transition-colors">⌫</button>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<div class="flex gap-2 mb-1">
+<input class="flex-1 bg-white border border-gray-200 rounded px-3 py-1 text-xs text-gray-900 placeholder-gray-400 focus:ring-1 focus:ring-primary focus:border-primary shadow-sm" placeholder="Enter Coupon Code" type="text"/>
+<button class="px-3 py-1 bg-gray-200 hover:bg-gray-300 text-gray-800 text-xs font-semibold rounded transition-colors border border-gray-300">Apply</button>
+</div>
+<div class="flex justify-between text-sm text-gray-500">
+<span>Subtotal</span>
+<span class="font-mono text-gray-900 font-semibold">$11.75</span>
+</div>
+<div class="flex justify-between text-sm text-gray-500">
+<span>Discount</span>
+<span class="font-mono text-green-600">-$0.35</span>
+</div>
+<div class="flex justify-between text-sm text-gray-500">
+<span>Tax (5%)</span>
+<span class="font-mono text-gray-900 font-semibold">$0.57</span>
+</div>
+<div class="h-px bg-gray-200 my-1"></div>
+<div class="flex justify-between items-center">
+<span class="text-base font-bold text-gray-900">TOTAL</span>
+<span class="text-3xl font-bold font-mono text-primary-dark">$11.97</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-2">
+<button class="col-span-1 py-3 rounded-lg bg-white border border-red-100 hover:bg-red-50 text-red-500 text-xs font-bold uppercase tracking-wide flex flex-col items-center justify-center gap-1 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-lg">cancel</span>
+                            Cancel
+                        </button>
+<button class="col-span-1 py-3 rounded-lg bg-white border border-gray-200 hover:bg-gray-50 text-gray-600 hover:text-gray-900 text-xs font-bold uppercase tracking-wide flex flex-col items-center justify-center gap-1 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-lg">pause_circle</span>
+                            Hold Bill
+                        </button>
+<button class="col-span-1 py-3 rounded-lg bg-white border border-gray-200 hover:bg-gray-50 text-gray-600 hover:text-gray-900 text-xs font-bold uppercase tracking-wide flex flex-col items-center justify-center gap-1 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-lg">history</span>
+                            Find Bill
+                        </button>
+<button class="col-span-1 py-3 rounded-lg bg-white border border-gray-200 hover:bg-gray-50 text-gray-600 hover:text-gray-900 text-xs font-bold uppercase tracking-wide flex flex-col items-center justify-center gap-1 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-lg">currency_exchange</span>
+                            Refund
+                        </button>
+<button class="col-span-4 py-4 rounded-xl bg-primary hover:bg-primary/90 text-black text-lg font-bold uppercase tracking-widest shadow-lg shadow-primary/30 flex items-center justify-center gap-3 transition-transform active:scale-[0.99] border border-transparent">
+<span class="material-symbols-outlined text-2xl">payments</span>
+                            Pay &amp; Checkout
+                        </button>
+</div>
+</div>
+</section>
+</div>
+</main>
+
+</body></html>

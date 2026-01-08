@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create Promotion - Retail POS</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=Noto+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                        "text-dark": "#111813",
+                        "text-light": "#61896f",
+                        "border-light": "#dbe6df",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark min-h-screen text-text-dark">
+<div class="flex min-h-screen w-full overflow-hidden">
+<aside class="hidden w-64 flex-col border-r border-border-light bg-white lg:flex">
+<div class="flex h-full flex-col justify-between p-4">
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-3 px-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shadow-sm" data-alt="User avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBUW4NDUjzraBRzkscTFdAFiCUiRJFHK_S63eK6uBQYJ8rwz-XKc-bgOS6FfNG209ot0touhmqejxUpacvexufwQ-A1I9i9gl0pDn3F4-E70HTKuAJcunh6p19H7u8fcOUhIi12sD__7lpmBZwHjiPcREBrWEjsZGmDGgIyZPfKmwkTpJZBONQjUoJX5Hs3_MbyprEfh51hYUWxpUzTbBqkkKxoBZsGA9uiXmdYoJJ3xvFYBE6-no0wFr4n3naxzp7ZctGVht7HlKo");'></div>
+<div class="flex flex-col">
+<h1 class="text-text-dark text-base font-semibold leading-tight">Store 024</h1>
+<p class="text-text-light text-xs font-normal">Manager Mode</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-dark hover:bg-background-light transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-light group-hover:text-text-dark">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-dark hover:bg-background-light transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-light group-hover:text-text-dark">shopping_cart</span>
+<span class="text-sm font-medium">Sales</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-dark hover:bg-background-light transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-light group-hover:text-text-dark">inventory_2</span>
+<span class="text-sm font-medium">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/20 text-text-dark transition-colors" href="#">
+<span class="material-symbols-outlined text-text-dark">campaign</span>
+<span class="text-sm font-medium">Marketing</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-dark hover:bg-background-light transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-light group-hover:text-text-dark">group</span>
+<span class="text-sm font-medium">Customers</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-dark hover:bg-background-light transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-light group-hover:text-text-dark">bar_chart</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-1 border-t border-border-light pt-4">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-dark hover:bg-background-light transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-light group-hover:text-text-dark">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</div>
+</div>
+</aside>
+<main class="flex flex-1 flex-col h-screen overflow-y-auto">
+<header class="flex-none bg-white border-b border-border-light px-8 py-5">
+<div class="max-w-6xl mx-auto w-full">
+<div class="flex flex-col gap-1 mb-2">
+<nav class="flex items-center gap-2 text-sm">
+<a class="text-text-light hover:text-text-dark transition-colors" href="#">Home</a>
+<span class="text-text-light/50">/</span>
+<a class="text-text-light hover:text-text-dark transition-colors" href="#">Marketing</a>
+<span class="text-text-light/50">/</span>
+<a class="text-text-light hover:text-text-dark transition-colors" href="#">Promotions</a>
+<span class="text-text-light/50">/</span>
+<span class="text-text-dark font-medium">New</span>
+</nav>
+</div>
+<div class="flex items-end justify-between gap-4">
+<div>
+<h1 class="text-text-dark text-3xl font-bold tracking-tight">Create New Promotion</h1>
+<p class="text-text-light mt-1 text-sm">Configure discount rules, scheduling, and targeting logic.</p>
+</div>
+</div>
+</div>
+</header>
+<div class="flex-1 px-8 py-8">
+<div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8">
+<div class="lg:col-span-8 flex flex-col gap-6">
+<section class="bg-white p-6 rounded-xl shadow-sm border border-border-light">
+<h2 class="text-lg font-semibold text-text-dark mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">edit_document</span>
+                            Basic Information
+                        </h2>
+<div class="space-y-4">
+<label class="block">
+<span class="text-text-dark text-sm font-medium mb-1.5 block">Promotion Name</span>
+<input class="w-full rounded-lg border-border-light bg-background-light/50 px-4 py-3 text-text-dark placeholder:text-text-light/70 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="e.g. Summer Flash Sale" type="text"/>
+</label>
+<label class="block">
+<span class="text-text-dark text-sm font-medium mb-1.5 block">Description <span class="text-text-light font-normal">(Optional)</span></span>
+<textarea class="w-full rounded-lg border-border-light bg-background-light/50 px-4 py-3 text-text-dark placeholder:text-text-light/70 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none h-24" placeholder="Internal notes about this campaign..."></textarea>
+</label>
+</div>
+</section>
+<section class="bg-white p-6 rounded-xl shadow-sm border border-border-light">
+<h2 class="text-lg font-semibold text-text-dark mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">calendar_month</span>
+                            Schedule
+                        </h2>
+<div class="flex flex-col gap-6">
+<div class="grid grid-cols-2 gap-4">
+<label class="block">
+<span class="text-text-dark text-sm font-medium mb-1.5 block">Start Date</span>
+<div class="relative">
+<input class="w-full rounded-lg border-border-light bg-white px-4 py-3 pl-10 text-text-dark focus:border-primary focus:ring-1 focus:ring-primary outline-none" type="text" value="Oct 5, 2023"/>
+<span class="material-symbols-outlined absolute left-3 top-3.5 text-text-light text-[20px]">event</span>
+</div>
+</label>
+<label class="block">
+<span class="text-text-dark text-sm font-medium mb-1.5 block">End Date</span>
+<div class="relative">
+<input class="w-full rounded-lg border-border-light bg-white px-4 py-3 pl-10 text-text-dark focus:border-primary focus:ring-1 focus:ring-primary outline-none" type="text" value="Nov 7, 2023"/>
+<span class="material-symbols-outlined absolute left-3 top-3.5 text-text-light text-[20px]">event</span>
+</div>
+</label>
+</div>
+<div class="border border-border-light rounded-xl p-4 bg-background-light/30 overflow-x-auto">
+<div class="flex gap-8 min-w-max">
+<div class="flex-1 w-[280px]">
+<div class="flex items-center justify-between mb-4">
+<button class="p-1 hover:bg-gray-100 rounded-full"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<span class="text-sm font-bold text-text-dark">October 2023</span>
+<div class="w-6"></div>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center">
+<span class="text-xs text-text-light font-medium py-1">S</span>
+<span class="text-xs text-text-light font-medium py-1">M</span>
+<span class="text-xs text-text-light font-medium py-1">T</span>
+<span class="text-xs text-text-light font-medium py-1">W</span>
+<span class="text-xs text-text-light font-medium py-1">T</span>
+<span class="text-xs text-text-light font-medium py-1">F</span>
+<span class="text-xs text-text-light font-medium py-1">S</span>
+<span class="text-sm py-2 text-text-light/30">28</span>
+<span class="text-sm py-2 text-text-light/30">29</span>
+<span class="text-sm py-2 text-text-light/30">30</span>
+<span class="text-sm py-2 text-text-dark hover:bg-gray-100 rounded-full cursor-pointer">1</span>
+<span class="text-sm py-2 text-text-dark hover:bg-gray-100 rounded-full cursor-pointer">2</span>
+<span class="text-sm py-2 text-text-dark hover:bg-gray-100 rounded-full cursor-pointer">3</span>
+<span class="text-sm py-2 text-text-dark hover:bg-gray-100 rounded-full cursor-pointer">4</span>
+<span class="text-sm py-2 text-text-dark bg-primary rounded-full font-bold shadow-sm cursor-pointer">5</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 rounded-r-none cursor-pointer">6</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">7</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">8</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">9</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">10</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">11</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">12</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">13</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">14</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">15</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">16</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">17</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">18</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">19</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">20</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">21</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">22</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">23</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">24</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">25</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">26</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">27</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">28</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">29</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">30</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 rounded-r-lg cursor-pointer">31</span>
+</div>
+</div>
+<div class="w-px bg-border-light/60"></div>
+<div class="flex-1 w-[280px]">
+<div class="flex items-center justify-between mb-4">
+<div class="w-6"></div>
+<span class="text-sm font-bold text-text-dark">November 2023</span>
+<button class="p-1 hover:bg-gray-100 rounded-full"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center">
+<span class="text-xs text-text-light font-medium py-1">S</span>
+<span class="text-xs text-text-light font-medium py-1">M</span>
+<span class="text-xs text-text-light font-medium py-1">T</span>
+<span class="text-xs text-text-light font-medium py-1">W</span>
+<span class="text-xs text-text-light font-medium py-1">T</span>
+<span class="text-xs text-text-light font-medium py-1">F</span>
+<span class="text-xs text-text-light font-medium py-1">S</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 rounded-l-lg cursor-pointer">1</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">2</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">3</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">4</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">5</span>
+<span class="text-sm py-2 text-text-dark bg-primary/20 cursor-pointer">6</span>
+<span class="text-sm py-2 text-text-dark bg-primary rounded-full font-bold shadow-sm cursor-pointer">7</span>
+<span class="text-sm py-2 text-text-dark hover:bg-gray-100 rounded-full cursor-pointer">8</span>
+<span class="text-sm py-2 text-text-dark hover:bg-gray-100 rounded-full cursor-pointer">9</span>
+<span class="text-sm py-2 text-text-dark hover:bg-gray-100 rounded-full cursor-pointer">10</span>
+<span class="text-sm py-2 text-text-dark hover:bg-gray-100 rounded-full cursor-pointer">11</span>
+<span class="text-sm py-2 text-text-dark hover:bg-gray-100 rounded-full cursor-pointer">12</span>
+<span class="text-sm py-2 text-text-dark hover:bg-gray-100 rounded-full cursor-pointer">13</span>
+<span class="text-sm py-2 text-text-dark hover:bg-gray-100 rounded-full cursor-pointer">14</span>
+<span class="text-sm py-2 text-text-dark hover:bg-gray-100 rounded-full cursor-pointer">15</span>
+<span class="text-sm py-2 text-text-dark hover:bg-gray-100 rounded-full cursor-pointer">16</span>
+<span class="text-sm py-2 text-text-dark hover:bg-gray-100 rounded-full cursor-pointer">17</span>
+<span class="text-sm py-2 text-text-dark hover:bg-gray-100 rounded-full cursor-pointer">18</span>
+<span class="text-sm py-2 text-text-dark hover:bg-gray-100 rounded-full cursor-pointer">19</span>
+<span class="text-sm py-2 text-text-dark hover:bg-gray-100 rounded-full cursor-pointer">20</span>
+<span class="text-sm py-2 text-text-dark hover:bg-gray-100 rounded-full cursor-pointer">21</span>
+<span class="text-sm py-2 text-text-dark hover:bg-gray-100 rounded-full cursor-pointer">22</span>
+<span class="text-sm py-2 text-text-dark hover:bg-gray-100 rounded-full cursor-pointer">23</span>
+<span class="text-sm py-2 text-text-dark hover:bg-gray-100 rounded-full cursor-pointer">24</span>
+<span class="text-sm py-2 text-text-dark hover:bg-gray-100 rounded-full cursor-pointer">25</span>
+<span class="text-sm py-2 text-text-dark hover:bg-gray-100 rounded-full cursor-pointer">26</span>
+<span class="text-sm py-2 text-text-dark hover:bg-gray-100 rounded-full cursor-pointer">27</span>
+<span class="text-sm py-2 text-text-dark hover:bg-gray-100 rounded-full cursor-pointer">28</span>
+<span class="text-sm py-2 text-text-dark hover:bg-gray-100 rounded-full cursor-pointer">29</span>
+<span class="text-sm py-2 text-text-dark hover:bg-gray-100 rounded-full cursor-pointer">30</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<section class="bg-white p-6 rounded-xl shadow-sm border border-border-light h-full">
+<h2 class="text-lg font-semibold text-text-dark mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">percent</span>
+                                Discount Rules
+                            </h2>
+<div class="flex flex-col gap-4">
+<div>
+<span class="text-text-dark text-sm font-medium mb-1.5 block">Promotion Type</span>
+<div class="grid grid-cols-2 gap-2 bg-background-light p-1 rounded-lg">
+<button class="flex items-center justify-center gap-2 py-2 px-3 rounded-md bg-white shadow-sm border border-border-light text-text-dark text-sm font-medium transition-all">
+<span class="material-symbols-outlined text-[18px]">percent</span> Percentage
+                                        </button>
+<button class="flex items-center justify-center gap-2 py-2 px-3 rounded-md text-text-light hover:text-text-dark text-sm font-medium transition-all">
+<span class="material-symbols-outlined text-[18px]">attach_money</span> Fixed Amount
+                                        </button>
+</div>
+</div>
+<label class="block">
+<span class="text-text-dark text-sm font-medium mb-1.5 block">Discount Value</span>
+<div class="relative">
+<input class="w-full text-2xl font-bold rounded-lg border-border-light bg-white px-4 py-4 pr-12 text-text-dark focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="0" type="number" value="20"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-text-light font-bold text-xl">%</span>
+</div>
+<p class="text-xs text-text-light mt-1.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">info</span>
+                                        Maximum discount capped at $50.00
+                                    </p>
+</label>
+<label class="block">
+<span class="text-text-dark text-sm font-medium mb-1.5 block">Minimum Purchase Amount</span>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-text-light font-medium">$</span>
+<input class="w-full rounded-lg border-border-light bg-white px-4 py-3 pl-8 text-text-dark focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="0.00" type="number"/>
+</div>
+<p class="text-xs text-text-light mt-1.5">Required subtotal to qualify for discount</p>
+</label>
+</div>
+</section>
+<section class="bg-white p-6 rounded-xl shadow-sm border border-border-light h-full flex flex-col">
+<h2 class="text-lg font-semibold text-text-dark mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">target</span>
+                                Targeting
+                            </h2>
+<div class="flex flex-col gap-4 flex-1">
+<label class="block">
+<span class="text-text-dark text-sm font-medium mb-1.5 block">Apply To</span>
+<div class="relative">
+<select class="w-full appearance-none rounded-lg border-border-light bg-white px-4 py-3 pr-10 text-text-dark focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+<option>Entire Order (Total Bill)</option>
+<option selected="">Specific Category</option>
+<option>Specific Products</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3.5 text-text-light pointer-events-none">expand_more</span>
+</div>
+</label>
+<div class="flex flex-col gap-2 flex-1 min-h-0">
+<div class="flex items-center justify-between pt-1">
+<span class="text-text-dark text-sm font-medium block">Target Categories</span>
+<span class="text-xs text-text-light bg-background-light px-2 py-0.5 rounded-md border border-border-light">2 Selected</span>
+</div>
+<div class="relative">
+<input class="w-full rounded-lg border-border-light bg-background-light/30 px-3 py-2.5 pl-9 text-sm text-text-dark placeholder:text-text-light/70 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="Search categories..." type="text"/>
+<span class="material-symbols-outlined absolute left-2.5 top-2.5 text-text-light text-[18px]">search</span>
+</div>
+<div class="border border-border-light rounded-lg overflow-y-auto flex-1 pr-1 bg-background-light/20 max-h-[220px]">
+<div class="p-2 space-y-1">
+<label class="flex items-center gap-3 p-2 rounded-md hover:bg-white hover:shadow-sm cursor-pointer border border-transparent hover:border-border-light/50 transition-all group select-none">
+<input class="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+<div class="flex-1">
+<span class="text-sm font-medium text-text-dark group-hover:text-primary transition-colors">Apparel</span>
+<span class="text-xs text-text-light block">124 items</span>
+</div>
+</label>
+<label class="flex items-center gap-3 p-2 rounded-md bg-white shadow-sm cursor-pointer border border-primary/30 transition-all group select-none">
+<input checked="" class="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+<div class="flex-1">
+<span class="text-sm font-medium text-text-dark">Footwear</span>
+<span class="text-xs text-text-light block">842 items</span>
+</div>
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+</label>
+<label class="flex items-center gap-3 p-2 rounded-md bg-white shadow-sm cursor-pointer border border-primary/30 transition-all group select-none">
+<input checked="" class="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+<div class="flex-1">
+<span class="text-sm font-medium text-text-dark">Accessories</span>
+<span class="text-xs text-text-light block">305 items</span>
+</div>
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+</label>
+<label class="flex items-center gap-3 p-2 rounded-md hover:bg-white hover:shadow-sm cursor-pointer border border-transparent hover:border-border-light/50 transition-all group select-none">
+<input class="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+<div class="flex-1">
+<span class="text-sm font-medium text-text-dark group-hover:text-primary transition-colors">Home &amp; Living</span>
+<span class="text-xs text-text-light block">45 items</span>
+</div>
+</label>
+<label class="flex items-center gap-3 p-2 rounded-md hover:bg-white hover:shadow-sm cursor-pointer border border-transparent hover:border-border-light/50 transition-all group select-none">
+<input class="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+<div class="flex-1">
+<span class="text-sm font-medium text-text-dark group-hover:text-primary transition-colors">Electronics</span>
+<span class="text-xs text-text-light block">89 items</span>
+</div>
+</label>
+<label class="flex items-center gap-3 p-2 rounded-md hover:bg-white hover:shadow-sm cursor-pointer border border-transparent hover:border-border-light/50 transition-all group select-none">
+<input class="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+<div class="flex-1">
+<span class="text-sm font-medium text-text-dark group-hover:text-primary transition-colors">Sports</span>
+<span class="text-xs text-text-light block">12 items</span>
+</div>
+</label>
+</div>
+</div>
+<p class="text-[10px] text-text-light text-right italic pt-1">Use checkboxes to multi-select categories</p>
+</div>
+</div>
+</section>
+</div>
+</div>
+<div class="lg:col-span-4 space-y-6">
+<div class="sticky top-6">
+<div class="bg-white rounded-xl shadow-lg border border-border-light overflow-hidden">
+<div class="bg-primary/10 px-6 py-4 border-b border-primary/20">
+<h3 class="text-primary font-bold text-lg flex items-center gap-2">
+<span class="material-symbols-outlined">visibility</span>
+                                    Live Preview
+                                </h3>
+</div>
+<div class="p-6 flex flex-col gap-6">
+<div>
+<p class="text-xs text-text-light uppercase tracking-wider font-semibold mb-1">Promotion Name</p>
+<p class="text-text-dark font-semibold text-xl">Summer Flash Sale</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex-1">
+<p class="text-xs text-text-light uppercase tracking-wider font-semibold mb-1">Discount</p>
+<p class="text-primary font-bold text-2xl">20% OFF</p>
+</div>
+<div class="h-8 w-px bg-border-light"></div>
+<div class="flex-1">
+<p class="text-xs text-text-light uppercase tracking-wider font-semibold mb-1">Target</p>
+<p class="text-text-dark font-medium">Footwear &amp; Accessories</p>
+</div>
+</div>
+<div class="bg-background-light rounded-lg p-3 border border-border-light">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-text-light">schedule</span>
+<div>
+<p class="text-xs text-text-light uppercase tracking-wider font-semibold mb-1">Valid Period</p>
+<p class="text-text-dark text-sm font-medium">Oct 5, 2023 - Nov 7, 2023</p>
+<p class="text-xs text-text-light mt-1">33 Days duration</p>
+</div>
+</div>
+</div>
+<div class="pt-2 border-t border-border-light">
+<p class="text-xs text-text-light italic">
+                                        * This promotion will be synced to offline storage immediately upon creation.
+                                    </p>
+</div>
+</div>
+<div class="px-6 pb-6 flex flex-col gap-3">
+<button class="w-full bg-primary hover:bg-[#0fd650] text-text-dark font-bold py-3.5 px-4 rounded-lg shadow-sm transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">save</span>
+                                    Create Promotion
+                                </button>
+<button class="w-full bg-white hover:bg-gray-50 text-text-light font-medium py-3 px-4 rounded-lg border border-border-light transition-colors">
+                                    Cancel
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

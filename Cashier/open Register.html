@@ -83,7 +83,7 @@
           >
             Wednesday, Oct 25
           </h2>
-          <span class="text-slate-500 text-xs font-medium">08:30 AM</span>
+          <span id="currentDateTime" class="text-text-secondary font-mono"></span>
         </div>
       </div>
       <div class="flex items-center justify-end gap-6">
@@ -108,27 +108,10 @@
     <main
       class="flex-1 flex flex-col items-center justify-center p-6 relative overflow-y-auto bg-background-light"
     >
-      <div class="absolute top-6 left-1/2 -translate-x-1/2">
-        <div
-          class="flex items-center gap-2 bg-white border border-red-200 rounded-full px-4 py-1.5 shadow-sm"
-        >
-          <span class="relative flex h-2.5 w-2.5">
-            <span
-              class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"
-            ></span>
-            <span
-              class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"
-            ></span>
-          </span>
-          <p class="text-red-600 text-xs font-bold uppercase tracking-wider">
-            Register Closed
-          </p>
-          <span class="text-slate-300 text-xs">•</span>
-          <span class="material-symbols-outlined text-slate-400 text-[16px]"
-            >wifi_off</span
-          >
-          <p class="text-slate-500 text-xs font-medium">Offline Mode</p>
-        </div>
+      <div id="statusIndicator" class="flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+    <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+    <span class="text-xs font-medium text-emerald-500">Online</span>
+</div>
       </div>
       <div
         class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-8 h-full max-h-[700px]"
@@ -155,6 +138,7 @@
                 >$</span
               >
               <input
+                id="openingAmount"
                 autofocus=""
                 class="w-full bg-white border-2 border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/20 rounded-2xl text-6xl font-bold text-slate-900 placeholder-slate-300 py-8 pl-14 pr-6 outline-none transition-all shadow-sm"
                 placeholder="0.00"
@@ -176,27 +160,27 @@
             </p>
             <div class="flex gap-3 flex-wrap">
               <button
-                class="flex-1 h-12 min-w-[80px] rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-primary/50 text-slate-600 font-semibold transition-all active:scale-95 shadow-sm"
+                class="quick-btn h-12 min-w-[80px] rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-primary/50 text-slate-600 font-semibold transition-all active:scale-95 shadow-sm"
               >
                 $100
               </button>
               <button
-                class="flex-1 h-12 min-w-[80px] rounded-xl bg-primary text-slate-900 font-bold shadow-lg shadow-green-400/20 transition-all active:scale-95 ring-2 ring-primary ring-offset-2 ring-offset-background-light"
+                class="quick-btn flex-1 h-12 min-w-[80px] rounded-xl bg-primary text-slate-900 font-bold shadow-lg shadow-green-400/20 transition-all active:scale-95 ring-2 ring-primary ring-offset-2 ring-offset-background-light"
               >
                 $150
               </button>
               <button
-                class="flex-1 h-12 min-w-[80px] rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-primary/50 text-slate-600 font-semibold transition-all active:scale-95 shadow-sm"
+                class="quick-btn flex-1 h-12 min-w-[80px] rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-primary/50 text-slate-600 font-semibold transition-all active:scale-95 shadow-sm"
               >
                 $200
               </button>
               <button
-                class="flex-1 h-12 min-w-[80px] rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-primary/50 text-slate-600 font-semibold transition-all active:scale-95 shadow-sm"
+                class="quick-btn flex-1 h-12 min-w-[80px] rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-primary/50 text-slate-600 font-semibold transition-all active:scale-95 shadow-sm"
               >
                 $300
               </button>
               <button
-                class="flex-1 h-12 min-w-[80px] rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-primary/50 text-slate-600 font-semibold transition-all active:scale-95 shadow-sm"
+                class="quick-btn h-12 min-w-[80px] rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-primary/50 text-slate-600 font-semibold transition-all active:scale-95 shadow-sm"
               >
                 $500
               </button>
@@ -313,63 +297,97 @@
         </div>
       </div>
     </footer>
-    <script>
+<script>
     document.addEventListener('DOMContentLoaded', () => {
-        // 1. කලින් පිටුවෙන් ආපු Cashier ගේ නම පෙන්නන්න (තියෙනවා නම්)
-        const currentUser = localStorage.getItem('currentUser');
-        if(currentUser) {
-            // ඔයාගේ HTML එකේ Cashier නම පෙන්නන තැනක් තියෙනවා නම් එතනට මේක දාන්න පුළුවන්
-            // උදා: document.getElementById('cashierNameDisplay').innerText = currentUser;
-            console.log("Current Cashier: " + currentUser);
-        }
-
-        // 2. Button සහ Input එක select කරගැනීම
-        // (ඔයාගේ HTML එකේ මේ ID තියෙනවද කියලා බලන්න, නැත්නම් add කරන්න)
-        const openBtn = document.querySelector('button.bg-primary'); // "Open Register" Button එක
-        const amountInput = document.querySelector('input[type="number"]'); // සල්ලි දාන Input එක
-
-        // Input එකට ID එකක් නැත්නම් Script එකෙන්ම දාගමු (ලේසි වෙන්න)
-        if(amountInput && !amountInput.id) amountInput.id = 'openingAmount';
         
-        // 3. Open Register Button Click Event
+        // 1. වෙලාව සහ දිනය යාවත්කාලීන කිරීම (Live Time)
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit', 
+                second: '2-digit', 
+                hour12: true 
+            });
+            const dateString = now.toLocaleDateString('en-GB'); // DD/MM/YYYY format
+            
+            const timeElement = document.getElementById('currentDateTime');
+            if(timeElement) {
+                timeElement.innerText = `${dateString} | ${timeString}`;
+            }
+        }
+        setInterval(updateTime, 1000); // සෑම තත්පරයකම update වේ
+        updateTime(); // Page load වූ ගමන් පෙන්වන්න
+
+        // 2. Online / Offline Status පරීක්ෂාව
+        function updateStatus() {
+            const statusDiv = document.getElementById('statusIndicator');
+            if(statusDiv) {
+                if(navigator.onLine) {
+                    statusDiv.innerHTML = `
+                        <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                        <span class="text-xs font-medium text-emerald-500">Online</span>
+                    `;
+                    statusDiv.className = "flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20";
+                } else {
+                    statusDiv.innerHTML = `
+                        <div class="w-2 h-2 rounded-full bg-red-500"></div>
+                        <span class="text-xs font-medium text-red-500">Offline</span>
+                    `;
+                    statusDiv.className = "flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20";
+                }
+            }
+        }
+        window.addEventListener('online', updateStatus);
+        window.addEventListener('offline', updateStatus);
+        updateStatus(); // මුලින්ම check කරන්න
+
+        // 3. Quick Select Buttons Logic (Click කළාම Input එකට වැටීම)
+        const amountInput = document.getElementById('openingAmount');
+        const quickBtns = document.querySelectorAll('.quick-btn');
+
+        quickBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Button එකේ තියෙන අංකය ලබා ගැනීම (රුපියල් ලකුණු අයින් කරලා)
+                const text = btn.innerText.replace(/[^\d.]/g, '') +".00"; 
+                const value = parseFloat(text);
+                if (!isNaN(value)) {
+                    amountInput.value = value.toFixed(2); // Input එකට දානවා
+                    
+                    // පොඩි Animation එකක් (Button එක ඔබපු බව දැනෙන්න)
+                    quickBtns.classList.add('scale-95');
+                    setTimeout(() => btn.classList.remove('scale-95'), 100);
+                }
+            });
+        });
+
+        // 4. Open Register & Redirect to POS
+        const openBtn = document.getElementById('openRegisterBtn');
+
         if (openBtn) {
             openBtn.addEventListener('click', (e) => {
-                e.preventDefault(); // Form submit වෙන එක නවත්වන්න
-                
-                const amount = document.getElementById('openingAmount').value;
+                e.preventDefault(); // Form එකක් නම් refresh වෙන එක නවත්වන්න
+
+                const amount = amountInput.value;
 
                 if (amount === '' || amount < 0) {
-                    // ගාණක් දාලා නැත්නම් හෝ වැරදි නම්
-                    alert("Please enter a valid opening amount (Opening Float).");
-                    document.getElementById('openingAmount').classList.add('border-red-500');
+                    alert("Please enter a valid Opening Float amount.");
+                    amountInput.focus();
+                    amountInput.classList.add('border-red-500');
                     return;
                 }
 
-                // ගාණ හරි නම්
+                // දත්ත Save කරගෙන POS එකට යමු
                 const registerData = {
-                    openedBy: currentUser || 'Cashier',
-                    openingTime: new Date().toLocaleString(),
-                    openingBalance: parseFloat(amount),
+                    openedAt: new Date(),
+                    amount: amount,
                     status: 'OPEN'
                 };
+                localStorage.setItem('register_session', JSON.stringify(registerData));
 
-                // දත්ත තාවකාලිකව Browser එකේ save කරගන්නවා (Backend හදනකම්)
-                localStorage.setItem('registerSession', JSON.stringify(registerData));
-
-                // Success Message
-                alert(`Register Opened Successfully!\nOpening Balance: LKR ${amount}`);
-
-                // POS Page එකට යවනවා
+                // Redirect
                 window.location.href = 'pos.html';
             });
-        }
-    });
-
-    // Optional: Enter key එක ගැහුවම Button එක click වෙන විදිහ
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-            const openBtn = document.querySelector('button.bg-primary');
-            if(openBtn) openBtn.click();
         }
     });
 </script>
